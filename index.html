@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UNI ADS | Your Campus. Your Marketplace.</title>
+<meta name="description" content="Student marketplace for adverts, services, opportunities and student businesses.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#ffffff;--red:#1565ff;--deep:#0a3fb8;--text:#0b2a6b;--soft:#46639c;--line:rgba(21,101,255,.2);--mx:0;--my:0;background:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;background:radial-gradient(circle,rgba(21,101,255,.17),transparent 60%);top:-40vmax;right:-30vmax;animation:drift 22s ease-in-out infinite alternate}
+.ambient i+i{top:auto;right:auto;bottom:-45vmax;left:-35vmax;background:radial-gradient(circle,rgba(10,63,184,.28),transparent 60%);animation-delay:-11s}
+@keyframes drift{to{translate:-8vmax 7vmax}}
+#loader{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:22px;letter-spacing:6px;font-weight:800;transition:opacity .5s,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+.logo3d{width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#5b9bff,var(--red) 45%,var(--deep));box-shadow:0 7px 0 #062a7a,0 16px 34px rgba(21,101,255,.55),inset 0 2px 1px rgba(255,255,255,.55);animation:turn 4s ease-in-out infinite;font-size:32px}
+.logo3d.sm{width:36px;height:36px;border-radius:11px;font-size:19px;box-shadow:0 4px 0 #062a7a,0 8px 18px rgba(21,101,255,.5),inset 0 1px 1px rgba(255,255,255,.55)}
+@keyframes turn{0%,100%{transform:perspective(200px) rotateY(-22deg)}50%{transform:perspective(200px) rotateY(22deg) rotateX(8deg)}}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,36px);background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:10px;align-items:center;font-size:1.2rem}
+.logo em,.brand em{font-style:normal;color:var(--red);margin-left:4px}
+#links{display:flex;align-items:center;gap:16px;font-size:.86rem}
+#links a{color:var(--soft);padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+#links a:hover,#links a.on{color:var(--red);border-color:var(--red)}
+#menu{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;color:#fff;font:700 .98rem/1.2 inherit;font-family:inherit;padding:13px 22px;border-radius:14px;min-height:44px;background:linear-gradient(180deg,#3d84ff,var(--red) 50%,var(--deep));box-shadow:0 4px 0 #062a7a,0 12px 26px rgba(21,101,255,.35),inset 0 1px 0 rgba(255,255,255,.4);transition:translate .15s,filter .2s}
+.btn:hover{filter:brightness(1.14);translate:0 -2px}.btn:active{translate:0 3px}.btn:disabled{opacity:.5;cursor:wait}
+.btn.ghost{color:var(--red);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.btn.sm{padding:8px 14px;font-size:.85rem;min-height:38px}
+.banner{color:#fff;background:var(--deep);text-align:center;padding:9px 16px;font-size:.85rem}
+main{min-height:75vh}
+.page{animation:enter .45s both;max-width:1200px;margin:auto;padding:34px 16px}
+@keyframes enter{from{opacity:.001;translate:0 18px}}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;letter-spacing:-.045em;font-weight:900;text-wrap:balance}
+h1 em{display:block;font-style:normal;background:linear-gradient(100deg,#4f93ff,var(--red) 45%,var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.02em;margin-bottom:18px}
+h3{font-size:1.05rem;overflow-wrap:anywhere}
+section.block{margin-top:56px}
+.soft{color:var(--soft);font-size:.9rem}.red{color:var(--red);font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.glass{background:linear-gradient(150deg,#ffffff,#f3f7ff 60%,#eaf1ff);border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 22px 40px -18px rgba(11,42,107,.35),0 14px 44px -22px rgba(21,101,255,.65)}
+.box{padding:22px;min-width:0}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;min-height:min(640px,82vh)}
+.hero p{color:var(--soft);font-size:1.1rem;max-width:470px;margin:20px 0 28px}
+.stage{position:relative;height:500px;perspective:1000px;min-width:0}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.ad3d{position:absolute;width:min(210px,48%);padding:12px;transform-style:preserve-3d;transform:rotateY(calc(var(--mx)*14deg + var(--ry))) rotateX(calc(var(--my)*-10deg)) translateZ(var(--z));animation:bob var(--t) ease-in-out infinite}
+.ad3d .art{height:100px;border-radius:14px;display:grid;place-items:center;font-size:3rem;background:radial-gradient(circle at 30% 20%,#5b9bff,var(--deep) 55%,#041c55);transform:translateZ(34px);box-shadow:0 14px 24px rgba(0,0,0,.6)}
+.ad3d b{display:block;margin-top:10px}
+.a1{left:0;top:30px;--ry:18deg;--z:30px;--t:7s}.a2{right:0;top:120px;--ry:-20deg;--z:60px;--t:8.5s}.a3{left:18%;bottom:0;--ry:6deg;--z:-20px;--t:10s}
+@keyframes bob{0%,100%{translate:0 0;rotate:-1deg}50%{translate:6px -18px;rotate:1.5deg}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.card{overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--red)}
+.pic{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;font-size:3.4rem;background:radial-gradient(circle at 30% 20%,#ffffff,#dbe8ff 60%,#c4d9ff)}
+.card .info{padding:14px}
+.tile{padding:22px 10px;text-align:center;font-weight:600}.tile span{display:block;font-size:2.2rem;filter:drop-shadow(0 8px 8px rgba(21,101,255,.45))}
+.steps{counter-reset:s}.steps>div{counter-increment:s}.steps>div::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--red);font-weight:900;margin-bottom:12px}
+/* floating surfaces: translate floats, transform tilts, so both work together */
+.float{position:relative;animation:hover var(--t,8s) ease-in-out var(--d,0s) infinite;transform-style:preserve-3d;transition:transform .25s ease-out}
+.float:nth-child(2n){--t:9.5s;--d:-3s;--dx:-3px}.float:nth-child(3n){--t:11s;--d:-6s;--dx:4px}.float:nth-child(5n){--t:7.5s;--d:-2s}
+.float::after{content:"";position:absolute;left:10%;right:10%;bottom:-18px;height:16px;border-radius:50%;background:rgba(21,101,255,.28);filter:blur(14px);z-index:-1;pointer-events:none}
+.card.float{overflow:visible}.card.float .pic{border-radius:21px 21px 0 0}
+.float:hover,.float:focus-within{animation-play-state:paused}
+@keyframes hover{0%,100%{translate:0 0}50%{translate:var(--dx,3px) -8px}}
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px;perspective:1400px}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}
+.avatar{width:66px;height:66px;border-radius:50%;object-fit:cover;background:var(--deep);display:grid;place-items:center;font-size:1.6rem;font-weight:800;border:2px solid var(--red);box-shadow:0 10px 24px rgba(21,101,255,.45)}
+.stat b{display:block;font-size:2.4rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item>*:first-child{min-width:0;overflow-wrap:anywhere;flex:1 1 180px}
+.pill{font-size:.72rem;padding:2px 9px;border-radius:20px;border:1px solid var(--red);color:var(--red)}
+.pill.off{border-color:var(--soft);color:var(--soft)}
+.scroll{max-height:360px;overflow-y:auto}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:.86rem;color:var(--soft)}
+input,select,textarea{width:100%;background:#ffffff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:10px;margin-bottom:26px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:74px;height:74px;object-fit:cover;border-radius:11px;cursor:pointer}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.detail>*{min-width:0}
+.main{width:100%;max-height:520px;object-fit:contain;background:var(--bg2);border-radius:20px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.hp{position:absolute;left:-9999px}
+.skel{height:230px;border-radius:22px;background:linear-gradient(100deg,#eef4ff 30%,#cfe0ff 50%,#eef4ff 70%) 0/300% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+dialog{margin:auto;width:min(420px,92vw);background:var(--bg2);color:var(--text);border:1px solid var(--red);border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(21,101,255,.3)}
+dialog[open]{animation:enter .3s}dialog::backdrop{background:rgba(11,42,107,.55);backdrop-filter:blur(5px)}
+#toast{color:var(--text);position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 30px;opacity:0;visibility:hidden;z-index:50;background:var(--bg2);border:1px solid var(--red);border-radius:14px;padding:12px 18px;width:max-content;max-width:90vw;transition:.3s}
+#toast.show{translate:-50% 0;opacity:1;visibility:visible}
+footer{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;max-width:1200px;margin:60px auto 0;padding:36px 16px;border-top:1px solid var(--line);color:var(--soft)}
+footer a{display:block;padding:3px 0}.brand{font-size:1.5rem;color:var(--text)}
+@media(max-width:1180px){
+ #menu{display:block}
+ #links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#ffffff;padding:14px 20px 22px;border-bottom:2px solid var(--red);max-height:80vh;overflow-y:auto}
+ #links.open{display:flex;animation:enter .25s}
+ #links a{padding:10px 0;font-size:1rem}
+}
+@media(max-width:860px){
+ .hero,.detail,.two{grid-template-columns:1fr}
+ .hero{min-height:0}.stage{height:400px}
+ .s8,.s6,.s4{grid-column:span 12}.s3{grid-column:span 6}
+ .filters{grid-template-columns:1fr 1fr}.filters input[type=search]{grid-column:1/-1}
+ .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#ffffff}
+ .float{--dx:0px}.ambient i{animation:none}
+}
+.still *{animation:none!important;transition:none!important}.still #loader{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){.stage{height:480px}.ad3d{width:44%}.a2{top:80px}.a3{left:6%}}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tile .ico{margin:0 auto 8px;color:var(--red)}.tile span{filter:drop-shadow(0 8px 8px rgba(21,101,255,.45))}
+.ad3d .art,.logo3d,.avatar,.steps>div::before{color:#fff}.ad3d .art{box-shadow:0 14px 24px rgba(10,63,184,.35)}
+/* phones and tablets: a still 3D look, no continuous animation or blur */
+@media(max-width:860px),(pointer:coarse){
+ .float,.ad3d,.ambient i,.logo3d,.page{animation:none!important}
+ .float::after{display:none}
+ .nav,dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* light version: no movement, no blur, simple shadows */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.ambient,#loader,.float::after{display:none!important}
+.nav,dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass,.btn,.logo3d,.avatar,.ad3d .art{box-shadow:0 2px 8px rgba(11,42,107,.14)}
+.tile span{filter:none}
+.ad3d{position:static;width:auto;transform:none}
+.stage{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;perspective:none}
+</style>
+</head>
+<body>
+<div id="loader"><div class="logo3d"><b>U</b></div><span>UNI ADS</span></div>
+<div class="ambient" aria-hidden="true"><i></i><i></i></div>
+<header class="nav">
+  <a href="#/" class="logo"><span class="logo3d sm"><b>U</b></span><strong>UNI<em>ADS</em></strong></a>
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="links">
+    <a href="#/">Home</a><a href="#/explore">Explore Ads</a><a href="#/categories">Categories</a><a href="#/post">Post an Ad</a><a href="#/saved">Saved Ads</a><a href="#/dashboard">My Dashboard</a><a href="#/profile">Profile</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/admin" id="adminlink" hidden>Admin</a>
+    <button id="auth" class="btn sm">Continue with Google</button>
+  </nav>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main id="app"></main>
+<footer>
+  <div><strong class="brand">UNI<em>ADS</em></strong><p>Your Campus. Your Marketplace.</p></div>
+  <div><a href="#/explore">Explore Ads</a><a href="#/categories">Categories</a><a href="#/post">Post an Ad</a></div>
+  <div><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/safety">Safety and rules</a></div>
+</footer>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<script type="module">
+// ===== PASTE YOUR FIREBASE KEYS BELOW =====
+// Firebase web config. These values are public by design; firestore.rules protects the data.
+const firebaseConfig = {
+  apiKey: "AIzaSyCtlvNKi4ENuOj-KM9HjXCF9YNo632ip7g",
+  authDomain: "uni-ads-ghana.firebaseapp.com",
+  projectId: "uni-ads-ghana",
+  appId: "1:124377076167:web:728b3dccf16f37c77089e2"
+};
+// One small data API with two back ends: Firebase (real) and in-memory (preview only).
+const DEFAULT_CATS = ["Electronics","Fashion","Accommodation","Food","Student Services","Jobs & Opportunities","Books & Learning","Events","Other"];
+
+async function firebaseData(config, onUser) {
+  const v = "https://www.gstatic.com/firebasejs/10.14.1/";
+  const [core, A, F] = await Promise.all([import(v + "firebase-app.js"), import(v + "firebase-auth.js"), import(v + "firebase-firestore.js")]);
+  const app = core.initializeApp(config), auth = A.getAuth(app), db = F.getFirestore(app);
+  const ref = p => F.doc(db, p);
+  A.onAuthStateChanged(auth, u => onUser(u && { uid: u.uid, name: u.displayName || "Student", email: u.email, photo: u.photoURL || "" }));
+  return {
+    demo: false,
+    signIn: () => A.signInWithPopup(auth, new A.GoogleAuthProvider()),
+    signOut: () => A.signOut(auth),
+    ts: () => F.serverTimestamp(),
+    newId: () => F.doc(F.collection(db, "x")).id,
+    async get(p) { const s = await F.getDoc(ref(p)); return s.exists() ? { id: s.id, ...s.data() } : null; },
+    async list(col, o = {}) {
+      const q = [];
+      if (o.where) q.push(F.where(o.where[0], "==", o.where[1]));
+      if (o.order) q.push(F.orderBy(o.order, "desc"));
+      if (o.after) q.push(F.startAfter(o.after));
+      q.push(F.limit(o.limit || 100));
+      return (await F.getDocs(F.query(F.collection(db, col), ...q))).docs.map(d => ({ id: d.id, _snap: d, ...d.data() }));
+    },
+    async count(col) { return (await F.getCountFromServer(F.collection(db, col))).data().count; },
+    async write(ops) {
+      const b = F.writeBatch(db);
+      for (const [op, p, data] of ops) op === "del" ? b.delete(ref(p)) : op === "update" ? b.update(ref(p), data) : b.set(ref(p), data);
+      await b.commit();
+    }
+  };
+}
+
+function demoData(onUser) {
+  const closed = async () => { throw new Error("not-open"); };
+  setTimeout(() => onUser(null));
+  return { demo: true, signIn: closed, signOut: closed, write: closed, ts: () => null, newId: () => "",
+    get: async () => null, list: async () => [], count: async () => 0 };
+}
+
+
+const UNIS = ["University of Ghana","KNUST","University of Cape Coast","University of Education, Winneba","University for Development Studies","University of Mines and Technology","University of Health and Allied Sciences","University of Energy and Natural Resources","University of Professional Studies, Accra","AAMUSTED","GCTU","UniMAC","GIMPA","SDD UBIDS","CK Tedam UTAS","University of Environment and Sustainable Development","Ashesi University","Academic City University","Central University","Valley View University","Pentecost University","Accra Technical University","Kumasi Technical University","Takoradi Technical University","Cape Coast Technical University","Ho Technical University","Koforidua Technical University","Sunyani Technical University","Tamale Technical University","Bolgatanga Technical University","Dr. Hilla Limann Technical University","Other"];
+const REGIONS = ["Greater Accra","Ashanti","Central","Western","Western North","Eastern","Volta","Oti","Northern","Savannah","North East","Upper East","Upper West","Bono","Bono East","Ahafo"];
+const ICONS = {'Electronics':'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>','Fashion':'<path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>','Accommodation':'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>','Food':'<path d="M4 11h16a8 8 0 0 1-16 0zM8 3v4M12 3v4M16 3v4"/>','Student Services':'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2.8 2.8 0 0 1-4-4l9-9zM14 6l3-3"/>','Jobs & Opportunities':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>','Books & Learning':'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>','Events':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','Other':'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'};
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $("#app"), root = document.documentElement;
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jpg = s => typeof s === "string" && s.startsWith("data:image/jpeg;base64,") ? esc(s) : "";
+const web = s => typeof s === "string" && s.startsWith("https://") ? esc(s) : "";
+const opts = (list, sel, first) => (first ? `<option value="">${first}</option>` : "") + list.map(x => `<option${x === sel ? " selected" : ""}>${esc(x)}</option>`).join("");
+const date = t => t?.toMillis ? new Date(t.toMillis()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+const icon = c => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[c] || ICONS.Other}</svg>`;
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+let DB = null, user = null, isAdmin = false, ready = false, view = 0, cats = DEFAULT_CATS;
+const configured = !firebaseConfig.apiKey.startsWith("PASTE");
+if (store.get("still") === "1") root.classList.add("still");
+
+let timer;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => t.classList.remove("show"), 3600); }
+function ask(title, { input, ok = "Confirm" } = {}) {
+  return new Promise(done => {
+    const m = $("#modal");
+    m.innerHTML = `<form method="dialog"><h3>${esc(title)}</h3>${input ? '<textarea id="ans" rows="3" maxlength="300"></textarea>' : ""}<div class="row"><button class="btn" value="yes">${esc(ok)}</button><button class="btn ghost" value="no">Cancel</button></div></form>`;
+    m.returnValue = "";
+    m.onclose = () => done(m.returnValue === "yes" ? (input ? $("#ans", m).value.trim() : true) : false);
+    m.showModal();
+  });
+}
+const go = h => { location.hash = h; };
+const act = (sel, fn) => $$(sel, app).forEach(b => b.onclick = async e => { e.preventDefault(); b.disabled = true; try { await fn(b.dataset, b); } catch (err) { console.error(err); toast("That didn't work. Please try again."); } b.disabled = false; });
+const note = m => `<div class="glass box"><p class="soft">${m}</p></div>`;
+const page = (v, html) => { if (v !== view) return false; app.innerHTML = `<div class="page">${html}</div>`; return true; };
+
+async function signIn() {
+  if (!DB) return toast("Still connecting. Try again in a moment.");
+  try { await DB.signIn(); toast("Signed in"); }
+  catch (e) { toast(e.message === "not-open" ? "Sign-in is not open yet. Please check back soon." : e.code === "auth/unauthorized-domain" ? "Add this domain under Firebase Authentication, Authorized domains." : "Sign-in failed. Open the site in Chrome or Safari and allow pop-ups."); }
+}
+function guard(v) {
+  if (user) return true;
+  page(v, `<div class="glass box float"><h2>Sign in to continue</h2><p class="soft">UNI ADS uses Google sign-in only. Your account is created the first time.</p><br><button class="btn" id="gin">Continue with Google</button></div>`);
+  $("#gin").onclick = signIn; return false;
+}
+
+function onUser(u) {
+  user = u; isAdmin = false; ready = true;
+  $("#auth").textContent = u ? "Sign out" : "Continue with Google";
+  $("#adminlink").hidden = true;
+  render();
+  if (!u) return;
+  // Never make the page wait for these
+  DB.write([["set", "users/" + u.uid, { name: u.name, email: u.email, photo: u.photo, lastSeen: DB.ts() }]]).catch(console.warn);
+  DB.get("admins/" + u.uid).then(x => { if (!x || user !== u) return; isAdmin = true; $("#adminlink").hidden = false; if (location.hash.startsWith("#/admin")) render(); }).catch(console.warn);
+}
+const quick = p => Promise.race([p.catch(() => null), new Promise(r => setTimeout(r, 5000, null))]);
+async function boot() {
+  try {
+    if (configured) DB = await firebaseData(firebaseConfig, onUser);
+    else { DB = demoData(onUser); }
+    try { const c = await quick(DB.get("settings/categories")); if (c?.names?.length) cats = c.names; } catch {}
+  } catch (e) { console.error(e); ready = true; $("#banner").hidden = false; $("#banner").textContent = "Could not connect. Check your internet and refresh."; render(); }
+}
+
+/* ---------- ads ---------- */
+const latest = (limit = 60) => DB.list("ads", { order: "createdAt", limit });
+const card = a => `<a class="card glass float tilt" href="#/ad/${esc(a.id)}">${jpg(a.thumb) ? `<img class="pic" loading="lazy" src="${jpg(a.thumb)}" alt="${esc(a.title)}">` : `<div class="pic">${icon(a.category)}</div>`}<div class="info"><h3>${esc(a.title)}</h3><div class="red">${a.price ? "GH₵ " + esc(a.price) : "Contact for price"}</div><div class="soft">${esc(a.category)} · ${esc(a.town)}<br>${date(a.createdAt)}${a.status === "closed" ? " · Closed" : ""}</div></div></a>`;
+const grid = (list, empty) => list.length ? `<div class="grid">${list.map(card).join("")}</div>` : note(empty);
+const catTiles = () => `<div class="grid tiles">${cats.map(c => `<a class="glass tile float tilt" href="#/explore/${encodeURIComponent(c)}"><span>${icon(c)}</span>${esc(c)}</a>`).join("")}</div>`;
+const byIds = async ids => (await Promise.all(ids.map(id => DB.get("ads/" + id)))).filter(Boolean);
+const log = text => DB.write([["set", `users/${user.uid}/activity/${DB.newId()}`, { text: text.slice(0, 120), at: DB.ts() }]]).catch(console.warn);
+
+async function removeAd(a, asAdmin) {
+  const ops = [];
+  for (let i = 0; i < (a.imageCount || 0); i++) ops.push(["del", `ads/${a.id}/images/${i}`]);
+  ops.push(["del", "ads/" + a.id]);
+  if (asAdmin) {
+    ops.push(["del", "featured/" + a.id]);
+    if (a.ownerId !== user.uid) ops.push(["set", `users/${a.ownerId}/notifications/${DB.newId()}`, { text: `An administrator removed your advert "${a.title}".`, at: DB.ts() }]);
+  }
+  await DB.write(ops);
+}
+
+async function home(v) {
+  const hero = [["a1",icon("Electronics"),"Electronics","Sell your gadgets"],["a2",icon("Fashion"),"Fashion","Launch your drop"],["a3",icon("Events"),"Events","Fill the venue"]];
+  page(v, `<div class="hero"><div><h1>Your Campus.<em>Your Marketplace.</em></h1><p>Discover products, services, opportunities and student businesses. Publish your own advert for free.</p><div class="row"><a class="btn" href="#/explore">Explore Ads</a><a class="btn ghost" href="#/post">Post an Ad</a></div></div>
+  <div class="stage" id="stage">${hero.map(([c, i, t, s]) => `<a class="ad3d glass ${c}" href="#/explore/${encodeURIComponent(t)}"><div class="art">${i}</div><b>${t}</b><span class="soft">${s}</span></a>`).join("")}</div></div>
+  <section class="block"><h2>Featured adverts</h2><div id="feat"><div class="skel"></div></div></section>
+  <section class="block"><h2>Latest adverts</h2><div id="new"><div class="skel"></div></div></section>
+  <section class="block"><h2>Popular categories</h2>${catTiles()}</section>
+  <section class="block"><h2>Trending student businesses</h2><div id="biz"></div></section>
+  <section class="block"><h2>Recent opportunities</h2><div id="jobs"></div></section>
+  <section class="block"><h2>How UNI ADS works</h2><div class="grid steps">${[["Sign in","Continue with your Google account."],["Post","Add photos, a price and your contacts."],["Connect","Buyers reach you by WhatsApp, phone or email."]].map(([t, d]) => `<div class="glass box float"><h3>${t}</h3><p class="soft">${d}</p></div>`).join("")}</div></section>`);
+  if (!DB) return;
+  const [ads, feat] = await Promise.all([latest(), DB.list("featured", { limit: 8 })]);
+  const featured = await byIds(feat.map(f => f.id));
+  if (v !== view) return;
+  $("#feat").innerHTML = grid(featured, "No featured adverts yet.");
+  $("#new").innerHTML = grid(ads.slice(0, 8), "No adverts yet. Be the first to post.");
+  $("#jobs").innerHTML = grid(ads.filter(a => a.category === "Jobs & Opportunities").slice(0, 4), "No opportunities posted yet.");
+  const sellers = {}; ads.forEach(a => (sellers[a.ownerId] = sellers[a.ownerId] || { id: a.ownerId, name: a.businessName, n: 0 }).n++);
+  const top = Object.values(sellers).sort((a, b) => b.n - a.n).slice(0, 4);
+  [["#feat", featured], ["#jobs", ads.filter(a => a.category === "Jobs & Opportunities")], ["#biz", top]].forEach(([id, l]) => $(id).closest("section").hidden = !l.length);
+  $("#biz").innerHTML = top.length ? `<div class="grid">${top.map(s => `<a class="glass box float tilt" href="#/business/${esc(s.id)}"><h3>${esc(s.name)}</h3><p class="soft">${s.n} recent advert${s.n > 1 ? "s" : ""}</p></a>`).join("")}</div>` : note("Active sellers will appear here.");
+}
+
+async function categories(v) { page(v, `<h2>Categories</h2>${catTiles()}`); }
+
+async function explore(v, cat) {
+  page(v, `<h2>Explore Ads</h2><div class="filters"><input id="q" type="search" placeholder="Search adverts" aria-label="Search"><select id="c" aria-label="Category">${opts(cats, cat, "All categories")}</select><select id="u" aria-label="University">${opts(UNIS, "", "All universities")}</select><input id="min" type="number" min="0" placeholder="Min GH₵"><input id="max" type="number" min="0" placeholder="Max GH₵"><select id="s" aria-label="Sort"><option value="">Newest first</option><option value="low">Price: low</option><option value="high">Price: high</option><option value="feat">Featured only</option></select></div><div id="list"><div class="skel"></div></div><p style="text-align:center;margin-top:32px"><button class="btn ghost" id="more" hidden>Load more</button></p>`);
+  let ads = await latest(48), more = ads.length === 48;
+  const feat = new Set((await DB.list("featured", { limit: 50 })).map(f => f.id));
+  if (v !== view) return;
+  const draw = () => {
+    const [q, c, u, min, max, s] = ["q","c","u","min","max","s"].map(i => $("#" + i).value.trim());
+    const list = ads.filter(a => (!c || a.category === c) && (!u || a.university === u) && (!min || (a.price && +a.price >= +min)) && (!max || (a.price && +a.price <= +max)) && (s !== "feat" || feat.has(a.id)) && `${a.title} ${a.description} ${a.town} ${a.region} ${a.businessName}`.toLowerCase().includes(q.toLowerCase()));
+    if (s === "low" || s === "high") list.sort((a, b) => (+a.price - +b.price) * (s === "low" ? 1 : -1));
+    $("#list").innerHTML = grid(list, "No adverts match. Try fewer filters.");
+    $("#more").hidden = !more;
+  };
+  ["q","c","u","min","max","s"].forEach(i => $("#" + i).oninput = draw);
+  $("#more").onclick = async () => { try { const next = await DB.list("ads", { order: "createdAt", limit: 48, after: ads[ads.length - 1]._snap }); ads.push(...next); more = next.length === 48; if (v === view) draw(); } catch { toast("Could not load more."); } };
+  draw();
+}
+
+async function detail(v, id) {
+  const a = await DB.get("ads/" + id);
+  if (!a) return page(v, note("This advert is no longer available."));
+  const imgs = (await DB.list(`ads/${id}/images`)).map(d => jpg(d.data)).filter(Boolean);
+  const saved = user ? !!(await DB.get(`users/${user.uid}/saved/${id}`)) : false;
+  const mine = user?.uid === a.ownerId;
+  const num = p => { const n = String(p).replace(/\D/g, ""); return n.startsWith("0") ? "233" + n.slice(1) : n; };
+  if (!page(v, `<div class="detail"><div>${imgs.length ? `<img class="main" id="big" src="${imgs[0]}" alt="${esc(a.title)}"><div class="thumbs">${imgs.map((s, i) => `<img src="${s}" alt="Photo ${i + 1}">`).join("")}</div>` : `<div class="glass pic">${icon(a.category)}</div>`}</div>
+  <div class="glass box"><h2>${esc(a.title)}</h2><div class="red">${a.price ? "GH₵ " + esc(a.price) : "Contact for price"}</div><p class="soft">${esc(a.category)} · ${esc(a.university)} · ${esc(a.town)}, ${esc(a.region)}<br>Published ${date(a.createdAt)}</p>${a.status === "closed" ? '<span class="pill off">Closed</span>' : ""}<p class="pre">${esc(a.description)}</p><p>Posted by <a class="red" href="#/business/${esc(a.ownerId)}">${esc(a.businessName)}</a></p><br>
+  <div class="row">${a.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${num(a.whatsapp)}?text=${encodeURIComponent("Hi, I saw your advert on UNI ADS: " + a.title)}">WhatsApp</a>` : ""}<a class="btn ghost" href="tel:${esc(a.phone)}">Call ${esc(a.phone)}</a>${a.email ? `<a class="btn ghost" href="mailto:${esc(a.email)}">Email</a>` : ""}</div><br>
+  <div class="row"><button class="btn ghost sm" id="save">${saved ? "Remove from saved" : "Save advert"}</button><button class="btn ghost sm" id="share">Copy link</button>${mine ? `<a class="btn sm" href="#/edit/${esc(a.id)}">Edit</a>` : '<button class="btn ghost sm" id="rep">Report</button>'}${mine || isAdmin ? '<button class="btn ghost sm" id="del">Delete</button>' : ""}</div></div></div>`)) return;
+  $$(".thumbs img", app).forEach(t => t.onclick = () => $("#big").src = t.src);
+  act("#share", async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch { toast("Copy the address from your browser."); } });
+  act("#save", async () => { if (!user) return signIn(); await DB.write([saved ? ["del", `users/${user.uid}/saved/${id}`] : ["set", `users/${user.uid}/saved/${id}`, { at: DB.ts() }]]); if (!saved) await log("Saved: " + a.title); toast(saved ? "Removed from saved" : "Saved"); render(); });
+  act("#del", async () => { if (!await ask("Delete this advert permanently?", { ok: "Delete" })) return; await removeAd(a, isAdmin); await log("Deleted: " + a.title); toast("Advert deleted"); go("#/explore"); });
+  act("#rep", async () => {
+    if (!user) return signIn();
+    const reason = await ask("Why are you reporting this advert?", { input: true, ok: "Send report" });
+    if (!reason) return;
+    try { await DB.write([["set", `reports/${id}_${user.uid}`, { adId: id, adTitle: a.title, reason, by: user.uid, createdAt: DB.ts() }]]); toast("Report sent. Thank you."); }
+    catch { toast("You have already reported this advert."); }
+  });
+}
+
+function compress(file, max, limit) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      let size = max, q = .8, out;
+      do {
+        const k = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", q); size *= .85; q = Math.max(.5, q - .06);
+      } while (out.length > limit && size > 80);
+      URL.revokeObjectURL(url); ok(out);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("One file is not a readable image.")); };
+    img.src = url;
+  });
+}
+const phoneOk = p => /^\+?[0-9]{9,15}$/.test(p);
+
+async function postForm(v, id) {
+  if (!guard(v)) return;
+  const ad = id ? await DB.get("ads/" + id) : null;
+  if (id && ad?.ownerId !== user.uid) return page(v, note("You can only edit your own adverts."));
+  const biz = await quick(DB.get("businesses/" + user.uid));
+  const a = ad || { phone: biz?.phone, whatsapp: biz?.whatsapp, email: user.email, university: biz?.university, businessName: biz?.name || user.name };
+  const f = (n, l, x = "") => `<label>${l}<input name="${n}" value="${esc(a[n])}" ${x}></label>`;
+  if (!page(v, `<div style="max-width:720px;margin:auto"><h2>${id ? "Edit advert" : "Post an Ad"}</h2><form class="glass box" id="f">
+  ${f("title","Title",'required minlength="4" maxlength="80"')}
+  <label>Description<textarea name="description" rows="5" required minlength="10" maxlength="2000">${esc(a.description)}</textarea></label>
+  <div class="two"><label>Category<select name="category" required>${opts(cats, a.category, "Choose")}</select></label>${f("price","Price in GH₵ (optional)",'type="number" min="0" max="10000000" step="0.01"')}</div>
+  <label>University<select name="university" required>${opts(UNIS, a.university, "Choose")}</select></label>
+  <div class="two"><label>Region<select name="region" required>${opts(REGIONS, a.region, "Choose")}</select></label>${f("town","Town or campus area",'required minlength="2" maxlength="60"')}</div>
+  ${f("businessName","Business or seller name",'required minlength="2" maxlength="60"')}
+  <div class="two">${f("phone","Phone",'type="tel" required placeholder="0241234567"')}${f("whatsapp","WhatsApp (optional)",'type="tel"')}</div>
+  ${f("email","Contact email (optional)",'type="email" maxlength="100"')}
+  ${id ? `<label>Status<select name="status"><option value="active">Active</option><option value="closed"${a.status === "closed" ? " selected" : ""}>Closed or sold</option></select></label>` : ""}
+  <label>Photos, 1 to 5${id ? " (leave empty to keep current ones)" : ""}<input type="file" name="photos" accept="image/*" multiple ${id ? "" : "required"}></label><div class="thumbs" id="prev"></div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="soft">Contact details are public. Limit: one advert a minute, 10 a day.</p>
+  <button class="btn" type="submit">${id ? "Save changes" : "Publish now"}</button></form></div>`)) return;
+  const form = $("#f");
+  form.photos.onchange = () => { $("#prev").innerHTML = ""; [...form.photos.files].slice(0, 5).forEach(file => { const i = new Image(); i.src = URL.createObjectURL(file); i.onload = () => URL.revokeObjectURL(i.src); $("#prev").append(i); }); };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)); if (d.website) return; delete d.website; delete d.photos;
+    for (const k in d) d[k] = d[k].trim();
+    d.status = d.status || "active";
+    d.phone = d.phone.replace(/[\s-]/g, ""); d.whatsapp = d.whatsapp.replace(/[\s-]/g, "");
+    if (d.title.length < 4 || d.description.length < 10 || d.town.length < 2 || d.businessName.length < 2) return toast("Some fields are too short.");
+    if (!phoneOk(d.phone) || (d.whatsapp && !phoneOk(d.whatsapp))) return toast("Enter a valid phone number.");
+    if ((d.description.match(/https?:\/\//g) || []).length > 2) return toast("Too many links in the description.");
+    const files = [...form.photos.files];
+    if (files.length > 5) return toast("Choose no more than 5 photos.");
+    const btn = $("[type=submit]", form); btn.disabled = true; btn.textContent = "Publishing…";
+    try {
+      const imgs = [];
+      for (const file of files) imgs.push(await compress(file, 1100, 190000));
+      const adId = id || DB.newId(), ops = [];
+      const data = { ...d, ownerId: user.uid, updatedAt: DB.ts(), thumb: files.length ? await compress(files[0], 420, 45000) : ad.thumb, imageCount: files.length || ad.imageCount };
+      if (id) ops.push(["update", "ads/" + id, data]);
+      else {
+        const rl = await DB.get("ratelimits/" + user.uid), now = Date.now();
+        const fresh = now - (rl?.windowStart?.toMillis() || 0) > 864e5;
+        if (rl && now - rl.last.toMillis() < 61000) throw new Error("Please wait a minute before posting again.");
+        if (!fresh && rl.count >= 10) throw new Error("Daily limit of 10 adverts reached.");
+        ops.push(["set", "ratelimits/" + user.uid, { last: DB.ts(), windowStart: fresh ? DB.ts() : rl.windowStart, count: fresh ? 1 : rl.count + 1 }]);
+        ops.push(["set", "ads/" + adId, { ...data, createdAt: DB.ts() }]);
+      }
+      if (imgs.length) for (let i = 0; i < 5; i++) {
+        if (imgs[i]) ops.push(["set", `ads/${adId}/images/${i}`, { data: imgs[i] }]);
+        else if (id && i < ad.imageCount) ops.push(["del", `ads/${adId}/images/${i}`]);
+      }
+      await DB.write(ops);
+      await log((id ? "Updated: " : "Published: ") + d.title);
+      toast(id ? "Advert updated" : "Your advert is live!"); go("#/ad/" + adId);
+    } catch (err) {
+      console.error(err); toast(err.code === "permission-denied" ? "Rejected by security rules. Check your details or wait a minute." : err.message);
+      btn.disabled = false; btn.textContent = id ? "Save changes" : "Publish now";
+    }
+  };
+}
+
+/* ---------- account ---------- */
+const avatar = u => web(u.photo) ? `<img class="avatar" src="${web(u.photo)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar">${esc(u.name?.[0] || "U")}</div>`;
+const mineAds = async () => (await DB.list("ads", { where: ["ownerId", user.uid] })).sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+const savedAds = async () => { const s = await DB.list(`users/${user.uid}/saved`, { limit: 60 }); const all = await Promise.all(s.map(async x => ({ id: x.id, ad: await DB.get("ads/" + x.id) }))); return all; };
+const savedRows = list => list.map(({ id, ad }) => `<div class="item">${ad ? `<a href="#/ad/${esc(id)}">${esc(ad.title)}<div class="soft">${esc(ad.category)}</div></a>` : '<span class="soft">Advert no longer available</span>'}<button class="btn ghost sm" data-unsave="${esc(id)}">Remove</button></div>`).join("") || '<p class="soft">Nothing saved yet. Open an advert and tap Save.</p>';
+const bindUnsave = () => act("[data-unsave]", async d => { await DB.write([["del", `users/${user.uid}/saved/${d.unsave}`]]); render(); });
+
+async function dashboard(v) {
+  if (!guard(v)) return;
+  const base = "users/" + user.uid;
+  const [ads, saved, own, news, activity] = await Promise.all([mineAds(), savedAds(), DB.list(base + "/notifications", { order: "at", limit: 20 }), DB.list("announcements", { order: "at", limit: 5 }), DB.list(base + "/activity", { order: "at", limit: 12 })]);
+  const notes = [...own, ...news.map(n => ({ ...n, news: true }))].sort((a, b) => (b.at?.toMillis() || 0) - (a.at?.toMillis() || 0));
+  const stat = (n, l) => `<div class="glass box stat float tilt s3"><b>${n}</b><span class="soft">${l}</span></div>`;
+  if (!page(v, `<div class="dash">
+  <div class="glass box float tilt s8"><h2>Welcome, ${esc(user.name.split(" ")[0])}</h2><p class="soft">Here is what's happening with your adverts.</p><br><a class="btn" href="#/post">Post an Ad</a></div>
+  <div class="glass box float tilt s4"><div class="row">${avatar(user)}<div><h3>${esc(user.name)}</h3><p class="soft">${esc(user.email)}</p></div></div><br><a class="btn ghost sm" href="#/profile">Edit profile</a></div>
+  ${stat(ads.length, "My adverts")}${stat(ads.filter(a => a.status !== "closed").length, "Active")}${stat(saved.length, "Saved")}${stat(notes.length, "Notifications")}
+  <div class="glass box float s12"><h3>Quick actions</h3><br><div class="row"><a class="btn sm" href="#/post">New advert</a><a class="btn ghost sm" href="#/explore">Explore Ads</a><a class="btn ghost sm" href="#/saved">Saved Ads</a><a class="btn ghost sm" href="#/business/${esc(user.uid)}">My public page</a>${isAdmin ? '<a class="btn ghost sm" href="#/admin">Admin dashboard</a>' : ""}</div></div>
+  <div class="glass box float s8"><h3>My advertisements</h3><div class="scroll">${ads.map(a => `<div class="item"><a href="#/ad/${esc(a.id)}">${esc(a.title)} <span class="pill ${a.status === "closed" ? "off" : ""}">${a.status === "closed" ? "Closed" : "Active"}</span><div class="soft">${esc(a.category)} · ${date(a.createdAt)}</div></a><div class="row"><a class="btn sm" href="#/edit/${esc(a.id)}">Edit</a><button class="btn ghost sm" data-del="${esc(a.id)}">Delete</button></div></div>`).join("") || '<p class="soft">You have no adverts yet.</p>'}</div></div>
+  <div class="glass box float s4"><h3>Notifications</h3><div class="scroll">${notes.map(n => `<div class="item"><span>${esc(n.text)}<div class="soft">${date(n.at)}</div></span>${n.news ? "" : `<button class="btn ghost sm" data-read="${esc(n.id)}">Clear</button>`}</div>`).join("") || '<p class="soft">No notifications.</p>'}</div></div>
+  <div class="glass box float s6"><h3>Saved adverts</h3><div class="scroll">${savedRows(saved)}</div></div>
+  <div class="glass box float s6"><h3>Recent activity</h3><div class="scroll">${activity.map(x => `<div class="item"><span>${esc(x.text)}</span><span class="soft" style="flex:0">${date(x.at)}</span></div>`).join("") || '<p class="soft">Your actions will show here.</p>'}</div></div>
+  <div class="glass box float s12"><h3>Account settings</h3><br><div class="row"><button class="btn ghost sm" data-out>Sign out</button></div></div></div>`)) return;
+  bindUnsave();
+  act("[data-del]", async d => { const a = ads.find(x => x.id === d.del); if (!await ask(`Delete "${a.title}"?`, { ok: "Delete" })) return; await removeAd(a); await log("Deleted: " + a.title); toast("Advert deleted"); render(); });
+  act("[data-read]", async d => { await DB.write([["del", `${base}/notifications/${d.read}`]]); render(); });
+  if (0) act("[data-motion]", () => { const off = root.classList.toggle("still"); store.set("still", off ? "1" : "0"); render(); });
+  act("[data-out]", () => DB.signOut());
+}
+
+async function saved(v) {
+  if (!guard(v)) return;
+  const list = await savedAds();
+  if (page(v, `<h2>Saved Ads</h2><div class="glass box">${savedRows(list)}</div>`)) bindUnsave();
+}
+
+async function profile(v) {
+  if (!guard(v)) return;
+  const b = await DB.get("businesses/" + user.uid) || {};
+  if (!page(v, `<div style="max-width:680px;margin:auto"><div class="glass box float"><div class="row">${avatar(user)}<div><h2 style="margin:0">${esc(user.name)}</h2><p class="soft">${esc(user.email)}</p></div></div></div><br><br><h2>Business profile</h2><form class="glass box" id="bf"><label>Business name<input name="name" required minlength="2" maxlength="60" value="${esc(b.name)}"></label><label>About<textarea name="about" rows="3" maxlength="600">${esc(b.about)}</textarea></label><label>University<select name="university">${opts(UNIS, b.university, "Choose")}</select></label><div class="two"><label>Phone<input name="phone" type="tel" maxlength="16" value="${esc(b.phone)}"></label><label>WhatsApp<input name="whatsapp" type="tel" maxlength="16" value="${esc(b.whatsapp)}"></label></div><button class="btn">Save profile</button><a class="btn ghost" href="#/business/${esc(user.uid)}">View public page</a></form></div>`)) return;
+  $("#bf").onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target)); for (const k in d) d[k] = d[k].trim();
+    d.phone = d.phone.replace(/[\s-]/g, ""); d.whatsapp = d.whatsapp.replace(/[\s-]/g, "");
+    if ([d.phone, d.whatsapp].some(p => p && !phoneOk(p))) return toast("Enter valid phone numbers.");
+    try { await DB.write([["set", "businesses/" + user.uid, d]]); toast("Profile saved"); } catch { toast("Could not save. Check the fields."); }
+  };
+}
+
+async function business(v, uid) {
+  const [b, ads] = await Promise.all([DB.get("businesses/" + uid), DB.list("ads", { where: ["ownerId", uid], limit: 60 })]);
+  page(v, `<div class="glass box float"><h2>${esc(b?.name || ads[0]?.businessName || "Seller")}</h2><p class="soft">${esc(b?.university)}</p><p class="pre">${esc(b?.about || "No description yet.")}</p>${b?.phone ? `<a class="btn ghost" href="tel:${esc(b.phone)}">Call ${esc(b.phone)}</a>` : ""}</div><section class="block"><h2>Adverts</h2>${grid(ads, "No adverts yet.")}</section>`);
+}
+
+/* ---------- information ---------- */
+async function about(v) { page(v, `<h2>About Us</h2><div class="glass box float"><p>UNI ADS is a student marketplace for Ghana. Students use it to find and publish adverts, products, services, opportunities and student businesses.</p><p class="soft pre">Posting and browsing are free. UNI ADS does not handle payments, so buyers and sellers deal with each other directly.</p></div>`); }
+async function safety(v) { page(v, `<h2>Safety and rules</h2><div class="glass box"><p class="pre">• No scams, fake goods, drugs, weapons, adult content or exam malpractice.
+• Only advertise what you have the right to sell or promote.
+• Meet in a safe public place and inspect items before paying. Do not send money in advance to strangers.
+• Contact details on adverts are public.
+• Report suspicious adverts. Administrators can remove them and ban posters.</p></div>`); }
+async function contact(v) {
+  if (!guard(v)) return;
+  if (!page(v, `<div style="max-width:640px;margin:auto"><h2>Contact Us</h2><form class="glass box" id="cf"><label>Your message to the UNI ADS team<textarea name="text" rows="6" required minlength="10" maxlength="1000"></textarea></label><p class="soft">We can reply to ${esc(user.email)}. A new message replaces your previous one.</p><button class="btn">Send message</button></form></div>`)) return;
+  $("#cf").onsubmit = async e => { e.preventDefault(); const text = e.target.text.value.trim(); if (text.length < 10) return toast("Write a little more."); try { await DB.write([["set", "messages/" + user.uid, { name: user.name, email: user.email, text, at: DB.ts() }]]); e.target.reset(); toast("Message sent"); } catch { toast("Please wait a minute before sending again."); } };
+}
+
+/* ---------- admin (the database rules enforce the role) ---------- */
+async function admin(v) {
+  if (!guard(v)) return;
+  if (!isAdmin) return page(v, note(`Administrators only. Your user ID is <b>${esc(user.uid)}</b>`));
+  const [ads, reports, users, banned, msgs, feat, nUsers, nAds] = await Promise.all([latest(100), DB.list("reports"), DB.list("users"), DB.list("banned"), DB.list("messages"), DB.list("featured"), DB.count("users"), DB.count("ads")]);
+  const isBan = new Set(banned.map(b => b.id)), isFeat = new Set(feat.map(f => f.id));
+  const stat = (n, l) => `<div class="glass box stat float tilt s3"><b>${n}</b><span class="soft">${l}</span></div>`;
+  const panel = (title, rows, span, empty) => `<div class="glass box float ${span}"><h3>${title}</h3><div class="scroll">${rows || `<p class="soft">${empty}</p>`}</div></div>`;
+  if (!page(v, `<h2>Administrator dashboard</h2><div class="dash">${stat(nUsers, "Users")}${stat(nAds, "Adverts")}${stat(reports.length, "Open reports")}${stat(msgs.length, "Messages")}
+  ${panel("Reported adverts", reports.map(r => `<div class="item"><a href="#/ad/${esc(r.adId)}">${esc(r.adTitle)}<div class="soft">${esc(r.reason)}</div></a><div class="row"><button class="btn sm" data-rm="${esc(r.adId)}" data-r="${esc(r.id)}">Remove</button><button class="btn ghost sm" data-ok="${esc(r.id)}">Dismiss</button></div></div>`).join(""), "s12", "No reports.")}
+  ${panel("Platform activity: latest adverts", ads.map(a => `<div class="item"><a href="#/ad/${esc(a.id)}">${esc(a.title)}<div class="soft">${esc(a.businessName)} · ${date(a.createdAt)}</div></a><div class="row"><button class="btn ghost sm" data-feat="${esc(a.id)}">${isFeat.has(a.id) ? "Unfeature" : "Feature"}</button><button class="btn sm" data-rm="${esc(a.id)}">Remove</button></div></div>`).join(""), "s8", "No adverts.")}
+  ${panel("Manage users", users.map(u => `<div class="item"><span>${esc(u.name)}<div class="soft">${esc(u.email)}</div></span><button class="btn ghost sm" data-ban="${esc(u.id)}">${isBan.has(u.id) ? "Unban" : "Ban"}</button></div>`).join(""), "s4", "No users.")}
+  ${panel("Contact messages", msgs.map(m => `<div class="item"><span>${esc(m.text)}<div class="soft">${esc(m.name)} · ${esc(m.email)}</div></span><button class="btn ghost sm" data-msg="${esc(m.id)}">Delete</button></div>`).join(""), "s6", "No messages.")}
+  <form class="glass box float s6" id="cat"><h3>Manage categories</h3><label>One per line (up to 20)<textarea name="names" rows="9">${esc(cats.join("\n"))}</textarea></label><button class="btn sm">Save categories</button></form>
+  <form class="glass box float s12" id="ann"><h3>Send an announcement</h3><label>Shown in everyone's notifications<input name="text" required maxlength="200"></label><button class="btn sm">Send</button></form></div>`)) return;
+  const done = () => { toast("Done"); render(); };
+  act("[data-rm]", async d => { if (!await ask("Remove this advert?", { ok: "Remove" })) return; const a = await DB.get("ads/" + d.rm); if (a) await removeAd(a, true); if (d.r) await DB.write([["del", "reports/" + d.r]]); done(); });
+  act("[data-ok]", async d => { await DB.write([["del", "reports/" + d.ok]]); done(); });
+  act("[data-feat]", async d => { await DB.write([isFeat.has(d.feat) ? ["del", "featured/" + d.feat] : ["set", "featured/" + d.feat, {}]]); done(); });
+  act("[data-ban]", async d => { if (d.ban === user.uid) return toast("You can't ban yourself."); if (!isBan.has(d.ban) && !await ask("Stop this user from posting?", { ok: "Ban" })) return; await DB.write([isBan.has(d.ban) ? ["del", "banned/" + d.ban] : ["set", "banned/" + d.ban, { at: DB.ts() }]]); done(); });
+  act("[data-msg]", async d => { await DB.write([["del", "messages/" + d.msg]]); done(); });
+  $("#cat").onsubmit = async e => { e.preventDefault(); const names = [...new Set(e.target.names.value.split("\n").map(s => s.trim().slice(0, 40)).filter(Boolean))]; if (!names.length || names.length > 20) return toast("Enter 1 to 20 categories."); try { await DB.write([["set", "settings/categories", { names }]]); cats = names; done(); } catch { toast("Could not save."); } };
+  $("#ann").onsubmit = async e => { e.preventDefault(); const text = e.target.text.value.trim(); if (!text) return; try { await DB.write([["set", "announcements/" + DB.newId(), { text, at: DB.ts() }]]); done(); } catch { toast("Could not send."); } };
+}
+
+/* ---------- router and motion ---------- */
+const routes = { "": home, explore, categories, post: postForm, edit: postForm, ad: detail, business, dashboard, saved, profile, about, contact, safety, admin };
+async function render() {
+  const v = ++view;
+  const [, name = "", raw = ""] = location.hash.split("/");
+  let arg = ""; try { arg = decodeURIComponent(raw); } catch {}
+  setTimeout(() => { if (v === view && $(".skel", app)) page(v, note('This is taking too long. Check your internet, then <a class="red" href="javascript:location.reload()">reload</a>. If you own this site, make sure the Firestore database is created and its rules are published.')); }, 15000);
+  $("#links").classList.remove("open"); window.scrollTo({ top: 0, behavior: "instant" });
+  $$("#links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + name));
+  if (!ready && !["", "about", "safety", "categories"].includes(name)) return void page(v, '<div class="skel"></div>');
+  try { await (routes[name] || home)(v, name === "post" ? "" : arg); }
+  catch (e) { console.error(e); page(v, note("Something went wrong. Please refresh.")); }
+}
+$("#auth").onclick = () => user ? DB.signOut().then(() => toast("Signed out")) : signIn();
+$("#menu").onclick = () => $("#menu").setAttribute("aria-expanded", $("#links").classList.toggle("open"));
+$("#links").addEventListener("click", e => { if (e.target.closest("a")) $("#links").classList.remove("open"); });
+addEventListener("hashchange", render);
+
+render(); boot();
+$("#loader").classList.add("done");
+
+</script>
+</body>
+</html>
