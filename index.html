@@ -133,6 +133,7 @@ footer a{display:block;padding:3px 0}.brand{font-size:1.5rem;color:var(--text)}
 .tile span{filter:none}
 .ad3d{position:static;width:auto;transform:none}
 .stage{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;perspective:none}
+.msgs{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}.bub{max-width:80%;align-self:flex-start;background:#e8f0ff;border-radius:16px;padding:9px 13px;overflow-wrap:anywhere;white-space:pre-wrap}.bub.mine{align-self:flex-end;background:var(--red);color:#fff}.bub small{display:block;font-size:.68rem;opacity:.7}.send{display:flex;gap:8px;margin-top:12px}.send input{min-width:0;flex:1}
 </style>
 </head>
 <body>
@@ -142,7 +143,7 @@ footer a{display:block;padding:3px 0}.brand{font-size:1.5rem;color:var(--text)}
   <a href="#/" class="logo"><span class="logo3d sm"><b>U</b></span><strong>UNI<em>ADS</em></strong></a>
   <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
   <nav id="links">
-    <a href="#/">Home</a><a href="#/explore">Explore Ads</a><a href="#/categories">Categories</a><a href="#/post">Post an Ad</a><a href="#/saved">Saved Ads</a><a href="#/dashboard">My Dashboard</a><a href="#/profile">Profile</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/admin" id="adminlink" hidden>Admin</a>
+    <a href="#/">Home</a><a href="#/explore">Explore Ads</a><a href="#/categories">Categories</a><a href="#/post">Post an Ad</a><a href="#/chats">Messages</a><a href="#/saved">Saved Ads</a><a href="#/dashboard">My Dashboard</a><a href="#/profile">Profile</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/admin" id="adminlink" hidden>Admin</a>
     <button id="auth" class="btn sm">Continue with Google</button>
   </nav>
 </header>
@@ -189,6 +190,10 @@ async function firebaseData(config, onUser) {
       q.push(F.limit(o.limit || 100));
       return (await F.getDocs(F.query(F.collection(db, col), ...q))).docs.map(d => ({ id: d.id, _snap: d, ...d.data() }));
     },
+    watch(col, cb, fail, o = {}) {
+      const q = o.has ? [F.where(o.has[0], "array-contains", o.has[1])] : [F.orderBy(o.order, "desc"), F.limit(o.limit || 100)];
+      return F.onSnapshot(F.query(F.collection(db, col), ...q), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), fail);
+    },
     async count(col) { return (await F.getCountFromServer(F.collection(db, col))).data().count; },
     async write(ops) {
       const b = F.writeBatch(db);
@@ -202,7 +207,7 @@ function demoData(onUser) {
   const closed = async () => { throw new Error("not-open"); };
   setTimeout(() => onUser(null));
   return { demo: true, signIn: closed, signOut: closed, write: closed, ts: () => null, newId: () => "",
-    get: async () => null, list: async () => [], count: async () => 0 };
+    get: async () => null, list: async () => [], watch: () => () => {}, count: async () => 0 };
 }
 
 
@@ -350,6 +355,7 @@ async function detail(v, id) {
   if (!page(v, `<div class="detail"><div>${imgs.length ? `<img class="main" id="big" src="${imgs[0]}" alt="${esc(a.title)}"><div class="thumbs">${imgs.map((s, i) => `<img src="${s}" alt="Photo ${i + 1}">`).join("")}</div>` : `<div class="glass pic">${icon(a.category)}</div>`}</div>
   <div class="glass box"><h2>${esc(a.title)}</h2><div class="red">${a.price ? "GH₵ " + esc(a.price) : "Contact for price"}</div><p class="soft">${esc(a.category)} · ${esc(a.university)} · ${esc(a.town)}, ${esc(a.region)}<br>Published ${date(a.createdAt)}</p>${a.status === "closed" ? '<span class="pill off">Closed</span>' : ""}<p class="pre">${esc(a.description)}</p><p>Posted by <a class="red" href="#/business/${esc(a.ownerId)}">${esc(a.businessName)}</a></p><br>
   <div class="row">${a.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${num(a.whatsapp)}?text=${encodeURIComponent("Hi, I saw your advert on UNI ADS: " + a.title)}">WhatsApp</a>` : ""}<a class="btn ghost" href="tel:${esc(a.phone)}">Call ${esc(a.phone)}</a>${a.email ? `<a class="btn ghost" href="mailto:${esc(a.email)}">Email</a>` : ""}</div><br>
+  ${mine ? "" : `<p><a class="btn" href="${user ? `#/chat/${esc(a.id)}_${esc(user.uid)}` : "#/chats"}">Chat with seller</a></p><br>`}
   <div class="row"><button class="btn ghost sm" id="save">${saved ? "Remove from saved" : "Save advert"}</button><button class="btn ghost sm" id="share">Copy link</button>${mine ? `<a class="btn sm" href="#/edit/${esc(a.id)}">Edit</a>` : '<button class="btn ghost sm" id="rep">Report</button>'}${mine || isAdmin ? '<button class="btn ghost sm" id="del">Delete</button>' : ""}</div></div></div>`)) return;
   $$(".thumbs img", app).forEach(t => t.onclick = () => $("#big").src = t.src);
   act("#share", async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch { toast("Copy the address from your browser."); } });
@@ -463,7 +469,7 @@ async function dashboard(v) {
   <div class="glass box float tilt s8"><h2>Welcome, ${esc(user.name.split(" ")[0])}</h2><p class="soft">Here is what's happening with your adverts.</p><br><a class="btn" href="#/post">Post an Ad</a></div>
   <div class="glass box float tilt s4"><div class="row">${avatar(user)}<div><h3>${esc(user.name)}</h3><p class="soft">${esc(user.email)}</p></div></div><br><a class="btn ghost sm" href="#/profile">Edit profile</a></div>
   ${stat(ads.length, "My adverts")}${stat(ads.filter(a => a.status !== "closed").length, "Active")}${stat(saved.length, "Saved")}${stat(notes.length, "Notifications")}
-  <div class="glass box float s12"><h3>Quick actions</h3><br><div class="row"><a class="btn sm" href="#/post">New advert</a><a class="btn ghost sm" href="#/explore">Explore Ads</a><a class="btn ghost sm" href="#/saved">Saved Ads</a><a class="btn ghost sm" href="#/business/${esc(user.uid)}">My public page</a>${isAdmin ? '<a class="btn ghost sm" href="#/admin">Admin dashboard</a>' : ""}</div></div>
+  <div class="glass box float s12"><h3>Quick actions</h3><br><div class="row"><a class="btn sm" href="#/post">New advert</a><a class="btn ghost sm" href="#/explore">Explore Ads</a><a class="btn ghost sm" href="#/chats">Messages</a><a class="btn ghost sm" href="#/saved">Saved Ads</a><a class="btn ghost sm" href="#/business/${esc(user.uid)}">My public page</a>${isAdmin ? '<a class="btn ghost sm" href="#/admin">Admin dashboard</a>' : ""}</div></div>
   <div class="glass box float s8"><h3>My advertisements</h3><div class="scroll">${ads.map(a => `<div class="item"><a href="#/ad/${esc(a.id)}">${esc(a.title)} <span class="pill ${a.status === "closed" ? "off" : ""}">${a.status === "closed" ? "Closed" : "Active"}</span><div class="soft">${esc(a.category)} · ${date(a.createdAt)}</div></a><div class="row"><a class="btn sm" href="#/edit/${esc(a.id)}">Edit</a><button class="btn ghost sm" data-del="${esc(a.id)}">Delete</button></div></div>`).join("") || '<p class="soft">You have no adverts yet.</p>'}</div></div>
   <div class="glass box float s4"><h3>Notifications</h3><div class="scroll">${notes.map(n => `<div class="item"><span>${esc(n.text)}<div class="soft">${date(n.at)}</div></span>${n.news ? "" : `<button class="btn ghost sm" data-read="${esc(n.id)}">Clear</button>`}</div>`).join("") || '<p class="soft">No notifications.</p>'}</div></div>
   <div class="glass box float s6"><h3>Saved adverts</h3><div class="scroll">${savedRows(saved)}</div></div>
@@ -500,6 +506,53 @@ async function business(v, uid) {
   page(v, `<div class="glass box float"><h2>${esc(b?.name || ads[0]?.businessName || "Seller")}</h2><p class="soft">${esc(b?.university)}</p><p class="pre">${esc(b?.about || "No description yet.")}</p>${b?.phone ? `<a class="btn ghost" href="tel:${esc(b.phone)}">Call ${esc(b.phone)}</a>` : ""}</div><section class="block"><h2>Adverts</h2>${grid(ads, "No adverts yet.")}</section>`);
 }
 
+/* ---------- chat ---------- */
+let stop = null;
+const lost = e => { console.error(e); toast("Could not load messages. Please reload."); };
+
+async function chats(v) {
+  if (!guard(v)) return;
+  if (!page(v, `<h2>Messages</h2><div class="glass box" id="cl"><p class="soft">Loading…</p></div>`)) return;
+  stop = DB.watch("chats", list => {
+    if (v !== view) return;
+    list.sort((a, b) => (b.updatedAt?.toMillis() || Date.now()) - (a.updatedAt?.toMillis() || Date.now()));
+    $("#cl").innerHTML = list.map(c => `<div class="item"><a href="#/chat/${esc(c.id)}"><b>${esc(c.members[0] === user.uid ? c.sellerName : c.buyerName)}</b> ${c.lastFrom !== user.uid ? '<span class="pill">Their reply</span>' : ""}<div class="soft">${esc(c.adTitle)}</div><div>${esc(c.last)}</div></a></div>`).join("") || '<p class="soft">No messages yet. Open an advert and tap Chat with seller.</p>';
+  }, lost, { has: ["members", user.uid] });
+}
+
+async function chat(v, id) {
+  if (!guard(v)) return;
+  const [adId, buyer] = id.split("_");
+  let c = await DB.get("chats/" + id);
+  const ad = c ? null : await DB.get("ads/" + adId);
+  if (!c && (!ad || buyer !== user.uid || ad.ownerId === user.uid)) return page(v, note("This chat is not available."));
+  const other = c ? (c.members[0] === user.uid ? c.sellerName : c.buyerName) : ad.businessName;
+  if (!page(v, `<div style="max-width:640px;margin:auto"><p><a class="red" href="#/chats">← All messages</a></p><h2>${esc(other)}</h2><p class="soft"><a href="#/ad/${esc(adId)}">About: ${esc(c ? c.adTitle : ad.title)}</a></p><div class="glass box msgs" id="msgs"><p class="soft">Say hello. Never send money before you have seen the item.</p></div><form id="send" class="send"><input name="text" maxlength="1000" placeholder="Type a message" autocomplete="off" aria-label="Message" required><button class="btn">Send</button></form></div>`)) return;
+  const listen = () => {
+    stop = DB.watch(`chats/${id}/messages`, list => {
+      if (v !== view) return;
+      $("#msgs").innerHTML = list.reverse().map(m => `<div class="bub ${m.from === user.uid ? "mine" : ""}">${esc(m.text)}<small>${m.at ? new Date(m.at.toMillis()).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Sending…"}</small></div>`).join("");
+      $("#msgs").scrollTop = $("#msgs").scrollHeight;
+    }, lost, { order: "at", limit: 100 });
+  };
+  if (c) listen();
+  $("#send").onsubmit = async e => {
+    e.preventDefault();
+    const input = e.target.text, text = input.value.trim(), btn = $("button", e.target);
+    if (!text || btn.disabled) return;
+    btn.disabled = true;
+    const head = { last: text.slice(0, 80), lastFrom: user.uid, updatedAt: DB.ts() };
+    const full = { adId, adTitle: ad?.title, members: [user.uid, ad?.ownerId], buyerName: user.name, sellerName: ad?.businessName, ...head };
+    try {
+      const first = !c;
+      await DB.write([first ? ["set", "chats/" + id, full] : ["update", "chats/" + id, head], ["set", `chats/${id}/messages/${DB.newId()}`, { from: user.uid, text, at: DB.ts() }]]);
+      input.value = "";
+      if (first) { c = full; if (v === view) listen(); }
+    } catch (err) { console.error(err); toast("Message not sent. Please try again."); }
+    btn.disabled = false; input.focus();
+  };
+}
+
 /* ---------- information ---------- */
 async function about(v) { page(v, `<h2>About Us</h2><div class="glass box float"><p>UNI ADS is a student marketplace for Ghana. Students use it to find and publish adverts, products, services, opportunities and student businesses.</p><p class="soft pre">Posting and browsing are free. UNI ADS does not handle payments, so buyers and sellers deal with each other directly.</p></div><br><br><div class="glass box"><h3 class="f-name">${esc(site.name)}</h3><p class="soft"><span class="f-title">${esc(site.title)}</span>, UNI ADS</p></div>`); }
 async function safety(v) { page(v, `<h2>Safety and rules</h2><div class="glass box"><p class="pre">• No scams, fake goods, drugs, weapons, adult content or exam malpractice.
@@ -507,7 +560,7 @@ async function safety(v) { page(v, `<h2>Safety and rules</h2><div class="glass b
 • Meet in a safe public place and inspect items before paying. Do not send money in advance to strangers.
 • Contact details on adverts are public.
 • Report suspicious adverts. Administrators can remove them and ban posters.</p></div>`); }
-async function privacy(v) { page(v, `<h2>Privacy Policy</h2><div class="glass box"><p class="soft">Last updated: 27 December 2026</p><br><h3>What we collect</h3><p class="soft">When you sign in with Google we receive your name, email address and profile picture. We also keep what you add: adverts, photos, prices, location, contact details, business profile, saved adverts, activity, reports and messages to us.</p><br><h3>Why we use it</h3><p class="soft">To run your account, show your adverts, let buyers reach you, prevent spam and abuse, and reply to you.</p><br><h3>What is public</h3><p class="soft">Your adverts, photos, business profile and the phone, WhatsApp and email you put on them can be seen by anyone. Only share details you are happy to make public.</p><br><h3>Who can see the rest</h3><p class="soft">Administrators can see account names and email addresses, reports and messages. We do not sell your information.</p><br><h3>Services we rely on</h3><p class="soft">Google Firebase handles sign-in and stores the data, with the database in Europe. GitHub hosts the website. These providers may record technical details such as your IP address. Your browser stores what is needed to keep you signed in.</p><br><h3>How long we keep it</h3><p class="soft">Until you delete it or ask us to. You can delete your own adverts at any time.</p><br><h3>Your rights</h3><p class="soft">You can ask to see, correct or delete your information, including your whole account, by writing to us on the <a class="red" href="#/contact">Contact Us</a> page. Ghana's Data Protection Act, 2012 (Act 843) also gives you rights, and you may complain to the Data Protection Commission.</p><br><h3>Changes</h3><p class="soft">If this policy changes, the new version will appear on this page.</p><br></div>`); }
+async function privacy(v) { page(v, `<h2>Privacy Policy</h2><div class="glass box"><p class="soft">Last updated: 27 December 2026</p><br><h3>What we collect</h3><p class="soft">When you sign in with Google we receive your name, email address and profile picture. We also keep what you add: adverts, photos, prices, location, contact details, business profile, saved adverts, activity, reports, messages to us and chats with other users.</p><br><h3>Why we use it</h3><p class="soft">To run your account, show your adverts, let buyers reach you, prevent spam and abuse, and reply to you.</p><br><h3>What is public</h3><p class="soft">Your adverts, photos, business profile and the phone, WhatsApp and email you put on them can be seen by anyone. Only share details you are happy to make public.</p><br><h3>Who can see the rest</h3><p class="soft">Chats are visible to the buyer and seller in them. Website administrators cannot open chats inside the site, but the person who manages the database can access stored data. Administrators can see account names and email addresses, reports and messages to us. We do not sell your information.</p><br><h3>Services we rely on</h3><p class="soft">Google Firebase handles sign-in and stores the data, with the database in Europe. GitHub hosts the website. These providers may record technical details such as your IP address. Your browser stores what is needed to keep you signed in.</p><br><h3>How long we keep it</h3><p class="soft">Until you delete it or ask us to. You can delete your own adverts at any time.</p><br><h3>Your rights</h3><p class="soft">You can ask to see, correct or delete your information, including your whole account, by writing to us on the <a class="red" href="#/contact">Contact Us</a> page. Ghana's Data Protection Act, 2012 (Act 843) also gives you rights, and you may complain to the Data Protection Commission.</p><br><h3>Changes</h3><p class="soft">If this policy changes, the new version will appear on this page.</p><br></div>`); }
 async function contact(v) {
   if (!guard(v)) return;
   if (!page(v, `<div style="max-width:640px;margin:auto"><h2>Contact Us</h2><form class="glass box" id="cf"><label>Your message to the UNI ADS team<textarea name="text" rows="6" required minlength="10" maxlength="1000"></textarea></label><p class="soft">We can reply to ${esc(user.email)}. A new message replaces your previous one.</p><button class="btn">Send message</button></form></div>`)) return;
@@ -540,9 +593,10 @@ async function admin(v) {
 }
 
 /* ---------- router and motion ---------- */
-const routes = { "": home, explore, categories, post: postForm, edit: postForm, ad: detail, business, dashboard, saved, profile, about, contact, safety, privacy, admin };
+const routes = { "": home, explore, categories, post: postForm, edit: postForm, ad: detail, business, dashboard, saved, profile, about, contact, safety, privacy, chats, chat, admin };
 async function render() {
   const v = ++view;
+  if (stop) { stop(); stop = null; }
   const [, name = "", raw = ""] = location.hash.split("/");
   let arg = ""; try { arg = decodeURIComponent(raw); } catch {}
   setTimeout(() => { if (v === view && $(".skel", app)) page(v, note('This is taking too long. Check your internet, then <a class="red" href="javascript:location.reload()">reload</a>. If you own this site, make sure the Firestore database is created and its rules are published.')); }, 15000);
