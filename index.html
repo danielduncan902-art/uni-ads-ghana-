@@ -151,7 +151,8 @@ footer a{display:block;padding:3px 0}.brand{font-size:1.5rem;color:var(--text)}
 <footer>
   <div><strong class="brand">UNI<em>ADS</em></strong><p>Your Campus. Your Marketplace.</p></div>
   <div><a href="#/explore">Explore Ads</a><a href="#/categories">Categories</a><a href="#/post">Post an Ad</a></div>
-  <div><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/safety">Safety and rules</a></div>
+  <div><a href="#/about">About Us</a><a href="#/contact">Contact Us</a><a href="#/safety">Safety and rules</a><a href="#/privacy">Privacy Policy</a></div>
+<div style="width:100%;text-align:center;border-top:1px solid var(--line);padding-top:18px"><span class="f-name">Daniel Duncan</span>, <span class="f-title">CEO &amp; Founder</span><br><span class="f-copy">© 2026 UNI ADS. All rights reserved.</span></div>
 </footer>
 <dialog id="modal"></dialog>
 <div id="toast" role="status"></div>
@@ -261,10 +262,19 @@ function onUser(u) {
   DB.get("admins/" + u.uid).then(x => { if (!x || user !== u) return; isAdmin = true; $("#adminlink").hidden = false; if (location.hash.startsWith("#/admin")) render(); }).catch(console.warn);
 }
 const quick = p => Promise.race([p.catch(() => null), new Promise(r => setTimeout(r, 5000, null))]);
+const site = { name: "Daniel Duncan", title: "CEO & Founder", copyright: "© 2026 UNI ADS. All rights reserved." };
+// Editable in Firestore: settings/site with text fields name, title, copyright
+async function loadSite() {
+  const s = await quick(DB.get("settings/site"));
+  if (!s) return;
+  for (const k in site) if (typeof s[k] === "string" && s[k].trim()) site[k] = s[k];
+  for (const [c, k] of [[".f-name", "name"], [".f-title", "title"], [".f-copy", "copyright"]]) $$(c, document).forEach(e => e.textContent = site[k]);
+}
 async function boot() {
   try {
     if (configured) DB = await firebaseData(firebaseConfig, onUser);
     else { DB = demoData(onUser); }
+    loadSite();
     try { const c = await quick(DB.get("settings/categories")); if (c?.names?.length) cats = c.names; } catch {}
   } catch (e) { console.error(e); ready = true; $("#banner").hidden = false; $("#banner").textContent = "Could not connect. Check your internet and refresh."; render(); }
 }
@@ -491,12 +501,13 @@ async function business(v, uid) {
 }
 
 /* ---------- information ---------- */
-async function about(v) { page(v, `<h2>About Us</h2><div class="glass box float"><p>UNI ADS is a student marketplace for Ghana. Students use it to find and publish adverts, products, services, opportunities and student businesses.</p><p class="soft pre">Posting and browsing are free. UNI ADS does not handle payments, so buyers and sellers deal with each other directly.</p></div>`); }
+async function about(v) { page(v, `<h2>About Us</h2><div class="glass box float"><p>UNI ADS is a student marketplace for Ghana. Students use it to find and publish adverts, products, services, opportunities and student businesses.</p><p class="soft pre">Posting and browsing are free. UNI ADS does not handle payments, so buyers and sellers deal with each other directly.</p></div><br><br><div class="glass box"><h3 class="f-name">${esc(site.name)}</h3><p class="soft"><span class="f-title">${esc(site.title)}</span>, UNI ADS</p></div>`); }
 async function safety(v) { page(v, `<h2>Safety and rules</h2><div class="glass box"><p class="pre">• No scams, fake goods, drugs, weapons, adult content or exam malpractice.
 • Only advertise what you have the right to sell or promote.
 • Meet in a safe public place and inspect items before paying. Do not send money in advance to strangers.
 • Contact details on adverts are public.
 • Report suspicious adverts. Administrators can remove them and ban posters.</p></div>`); }
+async function privacy(v) { page(v, `<h2>Privacy Policy</h2><div class="glass box"><p class="soft">Last updated: 27 December 2026</p><br><h3>What we collect</h3><p class="soft">When you sign in with Google we receive your name, email address and profile picture. We also keep what you add: adverts, photos, prices, location, contact details, business profile, saved adverts, activity, reports and messages to us.</p><br><h3>Why we use it</h3><p class="soft">To run your account, show your adverts, let buyers reach you, prevent spam and abuse, and reply to you.</p><br><h3>What is public</h3><p class="soft">Your adverts, photos, business profile and the phone, WhatsApp and email you put on them can be seen by anyone. Only share details you are happy to make public.</p><br><h3>Who can see the rest</h3><p class="soft">Administrators can see account names and email addresses, reports and messages. We do not sell your information.</p><br><h3>Services we rely on</h3><p class="soft">Google Firebase handles sign-in and stores the data, with the database in Europe. GitHub hosts the website. These providers may record technical details such as your IP address. Your browser stores what is needed to keep you signed in.</p><br><h3>How long we keep it</h3><p class="soft">Until you delete it or ask us to. You can delete your own adverts at any time.</p><br><h3>Your rights</h3><p class="soft">You can ask to see, correct or delete your information, including your whole account, by writing to us on the <a class="red" href="#/contact">Contact Us</a> page. Ghana's Data Protection Act, 2012 (Act 843) also gives you rights, and you may complain to the Data Protection Commission.</p><br><h3>Changes</h3><p class="soft">If this policy changes, the new version will appear on this page.</p><br></div>`); }
 async function contact(v) {
   if (!guard(v)) return;
   if (!page(v, `<div style="max-width:640px;margin:auto"><h2>Contact Us</h2><form class="glass box" id="cf"><label>Your message to the UNI ADS team<textarea name="text" rows="6" required minlength="10" maxlength="1000"></textarea></label><p class="soft">We can reply to ${esc(user.email)}. A new message replaces your previous one.</p><button class="btn">Send message</button></form></div>`)) return;
@@ -529,7 +540,7 @@ async function admin(v) {
 }
 
 /* ---------- router and motion ---------- */
-const routes = { "": home, explore, categories, post: postForm, edit: postForm, ad: detail, business, dashboard, saved, profile, about, contact, safety, admin };
+const routes = { "": home, explore, categories, post: postForm, edit: postForm, ad: detail, business, dashboard, saved, profile, about, contact, safety, privacy, admin };
 async function render() {
   const v = ++view;
   const [, name = "", raw = ""] = location.hash.split("/");
@@ -537,7 +548,7 @@ async function render() {
   setTimeout(() => { if (v === view && $(".skel", app)) page(v, note('This is taking too long. Check your internet, then <a class="red" href="javascript:location.reload()">reload</a>. If you own this site, make sure the Firestore database is created and its rules are published.')); }, 15000);
   $("#links").classList.remove("open"); window.scrollTo({ top: 0, behavior: "instant" });
   $$("#links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + name));
-  if (!ready && !["", "about", "safety", "categories"].includes(name)) return void page(v, '<div class="skel"></div>');
+  if (!ready && !["", "about", "safety", "privacy", "categories"].includes(name)) return void page(v, '<div class="skel"></div>');
   try { await (routes[name] || home)(v, name === "post" ? "" : arg); }
   catch (e) { console.error(e); page(v, note("Something went wrong. Please refresh.")); }
 }
