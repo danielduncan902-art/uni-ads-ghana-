@@ -6,6 +6,7 @@
 <title>UNI ADS | Your Campus. Your Marketplace.</title>
 <meta name="description" content="Student marketplace for adverts, services, opportunities and student businesses.">
 <meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--bg2:#ffffff;--red:#1565ff;--deep:#0a3fb8;--text:#0b2a6b;--soft:#46639c;--line:rgba(21,101,255,.2);--mx:0;--my:0;background:#ffffff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -134,6 +135,35 @@ footer a{display:block;padding:3px 0}.brand{font-size:1.5rem;color:var(--text)}
 .ad3d{position:static;width:auto;transform:none}
 .stage{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;perspective:none}
 .msgs{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}.bub{max-width:80%;align-self:flex-start;background:#e8f0ff;border-radius:16px;padding:9px 13px;overflow-wrap:anywhere;white-space:pre-wrap}.bub.mine{align-self:flex-end;background:var(--red);color:#fff}.bub small{display:block;font-size:.68rem;opacity:.7}.send{display:flex;gap:8px;margin-top:12px}.send input{min-width:0;flex:1}
+#menu,#links a{position:relative}#menu[data-n]:not([data-n=""])::after,#links a[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-2px;right:-10px;background:#e5173f;color:#fff;border-radius:20px;font-size:.7rem;font-weight:800;line-height:1;padding:4px 7px}#links a[data-n]:not([data-n=""])::after{position:static;margin-left:6px}
+/* premium skin */
+:root{--bg:#f4f7ff;--red:#1257f5;--deep:#082f9e;--text:#07183f;--soft:#56688f;--line:rgba(9,40,120,.09);background:#f4f7ff}
+body{font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.nav{background:rgba(255,255,255,.97);box-shadow:0 6px 24px -18px rgba(7,24,63,.45);border:0}
+.logo strong{font-weight:800;letter-spacing:-.02em}
+h2{font-weight:800;letter-spacing:-.03em}
+section.block h2::before,.page>h2::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1257f5,#6fb0ff);margin-bottom:12px}
+.glass{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(7,24,63,.05),0 16px 36px -22px rgba(7,24,63,.35)}
+.btn{border-radius:999px;background:linear-gradient(135deg,#2b74ff,#0a3fd1);box-shadow:0 10px 22px -10px rgba(18,87,245,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ghost{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px rgba(18,87,245,.28)}
+.hero{position:relative;margin-top:-8px;padding:36px 24px;border-radius:30px;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 100% 0,#3d86ff 0,transparent 60%),linear-gradient(150deg,#0a2a86,#061749 55%,#0b3bb8);box-shadow:0 30px 60px -30px rgba(7,24,63,.8)}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.04}
+.hero h1 em{background:linear-gradient(90deg,#8ec5ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c7d8ff}
+.hero .btn{background:#fff;color:#0a3fd1;box-shadow:0 14px 28px -12px rgba(0,0,0,.5)}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.hero .ad3d{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);box-shadow:none;color:#fff}
+.hero .ad3d .soft{color:#c7d8ff;display:block;font-size:.8rem}
+.hero .ad3d .art{height:78px;background:linear-gradient(145deg,#fff,#dce8ff);color:#0a3fd1;box-shadow:none}
+.tile{border-radius:18px}.tile span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:#eaf1ff;font-size:1.6rem}.tile .ico{margin:0}
+.card:hover{border-color:rgba(18,87,245,.4)}
+.red{color:var(--red)}
+input,select,textarea{border-radius:14px;background:#f8faff;border:1.5px solid rgba(9,40,120,.12)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);background:#fff}
+.steps>div::before{border-radius:999px;background:linear-gradient(135deg,#2b74ff,#0a3fd1)}
+footer{max-width:none;margin-top:70px;background:#061749;color:#b9c9ef;border:0;padding:42px max(20px,calc((100% - 1180px)/2))}
+footer .brand{color:#fff}footer>div{border-color:rgba(255,255,255,.14)!important}
+.bub{background:#eef3ff}.bub.mine{background:linear-gradient(135deg,#2b74ff,#0a3fd1)}
 </style>
 </head>
 <body>
@@ -256,11 +286,42 @@ function guard(v) {
   $("#gin").onclick = signIn; return false;
 }
 
+/* ---------- new-message alerts (while the site is open) ---------- */
+let inbox = [], unwatch = null, told = null;
+const seenKey = () => "seen:" + user?.uid;
+const seen = () => { try { return JSON.parse(store.get(seenKey())) || {}; } catch { return {}; } };
+function alerts() {
+  const s = seen(), open = location.hash.startsWith("#/chat/") ? location.hash.slice(7) : "";
+  const unread = inbox.filter(c => {
+    const t = c.updatedAt?.toMillis() || 0;
+    if (c.id === open && !document.hidden && t > (s[c.id] || 0)) { s[c.id] = t; store.set(seenKey(), JSON.stringify(s)); }
+    return c.lastFrom !== user?.uid && t > (s[c.id] || 0);
+  });
+  for (const el of [$("#menu"), $('#links a[href="#/chats"]')]) el.dataset.n = unread.length || "";
+  document.title = (unread.length ? `(${unread.length}) ` : "") + "UNI ADS | Your Campus. Your Marketplace.";
+  return unread;
+}
+function watchInbox(u) {
+  if (unwatch) unwatch();
+  unwatch = null; inbox = []; told = null; alerts();
+  if (!u) return;
+  unwatch = DB.watch("chats", list => {
+    inbox = list;
+    const unread = alerts(), keys = unread.map(c => c.id + c.updatedAt.toMillis());
+    const fresh = unread.filter((c, i) => !told?.has(keys[i]));
+    if (fresh.length) {
+      toast(told ? `New message from ${fresh[0].members[0] === u.uid ? fresh[0].sellerName : fresh[0].buyerName}` : "You have unread messages");
+      try { navigator.vibrate?.(200); } catch {}
+    }
+    told = new Set([...(told || []), ...keys]);
+  }, console.warn, { has: ["members", u.uid] });
+}
 function onUser(u) {
   user = u; isAdmin = false; ready = true;
   $("#auth").textContent = u ? "Sign out" : "Continue with Google";
   $("#adminlink").hidden = true;
   render();
+  watchInbox(u);
   if (!u) return;
   // Never make the page wait for these
   DB.write([["set", "users/" + u.uid, { name: u.name, email: u.email, photo: u.photo, lastSeen: DB.ts() }]]).catch(console.warn);
@@ -597,6 +658,7 @@ const routes = { "": home, explore, categories, post: postForm, edit: postForm, 
 async function render() {
   const v = ++view;
   if (stop) { stop(); stop = null; }
+  if (user) alerts();
   const [, name = "", raw = ""] = location.hash.split("/");
   let arg = ""; try { arg = decodeURIComponent(raw); } catch {}
   setTimeout(() => { if (v === view && $(".skel", app)) page(v, note('This is taking too long. Check your internet, then <a class="red" href="javascript:location.reload()">reload</a>. If you own this site, make sure the Firestore database is created and its rules are published.')); }, 15000);
