@@ -164,6 +164,44 @@ input:focus,select:focus,textarea:focus{border-color:var(--red);background:#fff}
 footer{max-width:none;margin-top:70px;background:#061749;color:#b9c9ef;border:0;padding:42px max(20px,calc((100% - 1180px)/2))}
 footer .brand{color:#fff}footer>div{border-color:rgba(255,255,255,.14)!important}
 .bub{background:#eef3ff}.bub.mine{background:linear-gradient(135deg,#2b74ff,#0a3fd1)}
+/* small adverts */
+.grid.ads{grid-template-columns:repeat(auto-fill,minmax(150px,210px));gap:12px;justify-content:start}
+@media(max-width:520px){.grid.ads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid.ads .card{border-radius:14px}.grid.ads .pic{aspect-ratio:1;font-size:2rem;border-radius:13px 13px 0 0}.grid.ads .pic svg{width:44px;height:44px}
+.grid.ads .info{padding:9px;min-width:0}.grid.ads h3{font-size:.86rem;margin:0 0 2px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid.ads .red{font-size:.86rem;font-weight:700}.grid.ads .soft{font-size:.7rem;line-height:1.4;overflow-wrap:anywhere}
+.detail .main,.detail .pic{width:100%;max-width:420px;max-height:300px;margin:0 auto;aspect-ratio:auto;height:auto;object-fit:contain}.detail .pic{height:200px}
+.hero{padding:28px 20px;display:block}.hero h1{font-size:clamp(2rem,8vw,3.6rem)}section.block{margin-top:30px}[hidden]{display:none!important}
+#bar{display:none}
+@media(max-width:700px){
+#bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(7,24,63,.5);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+#bar a{position:relative;display:grid;justify-items:center;gap:2px;font-size:.68rem;font-weight:600;color:var(--soft);text-decoration:none}
+#bar svg{width:22px;height:22px}#bar a.on{color:var(--red)}
+#bar a[href="#/post"] svg{background:linear-gradient(135deg,#2b74ff,#0a3fd1);color:#fff;border-radius:50%;width:34px;height:34px;padding:7px;margin-top:-18px;box-shadow:0 8px 16px -6px rgba(18,87,245,.8)}
+#bar a[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-4px;left:56%;background:#e5173f;color:#fff;border-radius:20px;font-size:.65rem;padding:0 5px}
+body{padding-bottom:70px}.toast,#toast{bottom:84px!important}
+}
+/* premium chat */
+.av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2b74ff,#082f9e);color:#fff;font-style:normal;font-weight:800}
+.convs{overflow:hidden;padding:0}
+.conv{display:flex;gap:12px;align-items:center;padding:14px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}.conv:last-child{border:0}
+.conv .mid{flex:1;min-width:0;display:grid}.conv em{font-style:normal;font-size:.72rem;color:var(--red);font-weight:700}
+.conv em,.conv .last,.who b,.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.conv .last{font-size:.85rem;color:var(--soft)}
+.conv time{align-self:flex-start;font-size:.7rem;color:var(--soft)}
+.chat{max-width:640px;margin:auto;display:flex;flex-direction:column;height:calc(100vh - 110px);height:calc(100dvh - 110px);background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 44px -28px rgba(7,24,63,.5)}
+.chead{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(135deg,#0a2a86,#0b3bb8);color:#fff}
+.chead a{color:#fff;text-decoration:none}.back{font-size:1.4rem;padding:0 4px}.chead .av{background:#fff;color:#0a3fd1}
+.who{display:grid;min-width:0;flex:1}.who span{font-size:.75rem;color:#c7d8ff}
+.chat .msgs{flex:1;height:auto;min-height:0;margin:0;padding:14px 12px;background:#eef3fd;gap:6px}
+.chat .msgs>:first-child{margin-top:auto}
+.hint,.day{align-self:center;text-align:center;font-size:.72rem;border-radius:999px;padding:4px 12px}.hint{background:#fff5d6;color:#6d5300;border-radius:12px;margin-bottom:6px}.day{background:#dbe6fb;color:#3c4f7d;margin:8px 0 2px}
+.chat .bub{font-size:.93rem;line-height:1.4;background:#fff;box-shadow:0 1px 2px rgba(7,24,63,.14);border-radius:18px 18px 18px 5px}
+.chat .bub.mine{background:linear-gradient(135deg,#2b74ff,#0a3fd1);border-radius:18px 18px 5px 18px}.chat .bub small{text-align:right;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:8px 10px 0;flex:none}.quick button{flex:none;border:1.5px solid rgba(18,87,245,.3);background:#fff;color:var(--red);border-radius:999px;padding:7px 12px;font:600 .78rem inherit;font-family:inherit}
+.chat .send{margin:0;padding:10px;align-items:center}.chat .send input{margin:0;border-radius:999px;padding:12px 18px}
+.chat .send .btn{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center}
+body.inchat footer,body.inchat #bar{display:none}body.inchat{padding-bottom:0}
+.chead .del{background:none;border:0;color:#fff;padding:8px;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -179,6 +217,8 @@ footer .brand{color:#fff}footer>div{border-color:rgba(255,255,255,.14)!important
 </header>
 <div id="banner" class="banner" hidden></div>
 <main id="app"></main>
+<nav id="bar" aria-label="Quick menu"><a href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><span>Home</span></a><a href="#/explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4"/></svg><span>Explore</span></a><a href="#/post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Post</span></a><a href="#/chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span></a><a href="#/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></a></nav>
+
 <footer>
   <div><strong class="brand">UNI<em>ADS</em></strong><p>Your Campus. Your Marketplace.</p></div>
   <div><a href="#/explore">Explore Ads</a><a href="#/categories">Categories</a><a href="#/post">Post an Ad</a></div>
@@ -297,7 +337,7 @@ function alerts() {
     if (c.id === open && !document.hidden && t > (s[c.id] || 0)) { s[c.id] = t; store.set(seenKey(), JSON.stringify(s)); }
     return c.lastFrom !== user?.uid && t > (s[c.id] || 0);
   });
-  for (const el of [$("#menu"), $('#links a[href="#/chats"]')]) el.dataset.n = unread.length || "";
+  for (const el of [$("#menu"), $('#links a[href="#/chats"]'), $('#bar a[href="#/chats"]')]) el.dataset.n = unread.length || "";
   document.title = (unread.length ? `(${unread.length}) ` : "") + "UNI ADS | Your Campus. Your Marketplace.";
   return unread;
 }
@@ -348,7 +388,7 @@ async function boot() {
 /* ---------- ads ---------- */
 const latest = (limit = 60) => DB.list("ads", { order: "createdAt", limit });
 const card = a => `<a class="card glass float tilt" href="#/ad/${esc(a.id)}">${jpg(a.thumb) ? `<img class="pic" loading="lazy" src="${jpg(a.thumb)}" alt="${esc(a.title)}">` : `<div class="pic">${icon(a.category)}</div>`}<div class="info"><h3>${esc(a.title)}</h3><div class="red">${a.price ? "GH₵ " + esc(a.price) : "Contact for price"}</div><div class="soft">${esc(a.category)} · ${esc(a.town)}<br>${date(a.createdAt)}${a.status === "closed" ? " · Closed" : ""}</div></div></a>`;
-const grid = (list, empty) => list.length ? `<div class="grid">${list.map(card).join("")}</div>` : note(empty);
+const grid = (list, empty) => list.length ? `<div class="grid ads">${list.map(card).join("")}</div>` : note(empty);
 const catTiles = () => `<div class="grid tiles">${cats.map(c => `<a class="glass tile float tilt" href="#/explore/${encodeURIComponent(c)}"><span>${icon(c)}</span>${esc(c)}</a>`).join("")}</div>`;
 const byIds = async ids => (await Promise.all(ids.map(id => DB.get("ads/" + id)))).filter(Boolean);
 const log = text => DB.write([["set", `users/${user.uid}/activity/${DB.newId()}`, { text: text.slice(0, 120), at: DB.ts() }]]).catch(console.warn);
@@ -367,24 +407,24 @@ async function removeAd(a, asAdmin) {
 async function home(v) {
   const hero = [["a1",icon("Electronics"),"Electronics","Sell your gadgets"],["a2",icon("Fashion"),"Fashion","Launch your drop"],["a3",icon("Events"),"Events","Fill the venue"]];
   page(v, `<div class="hero"><div><h1>Your Campus.<em>Your Marketplace.</em></h1><p>Discover products, services, opportunities and student businesses. Publish your own advert for free.</p><div class="row"><a class="btn" href="#/explore">Explore Ads</a><a class="btn ghost" href="#/post">Post an Ad</a></div></div>
-  <div class="stage" id="stage">${hero.map(([c, i, t, s]) => `<a class="ad3d glass ${c}" href="#/explore/${encodeURIComponent(t)}"><div class="art">${i}</div><b>${t}</b><span class="soft">${s}</span></a>`).join("")}</div></div>
-  <section class="block"><h2>Featured adverts</h2><div id="feat"><div class="skel"></div></div></section>
+  </div>
   <section class="block"><h2>Latest adverts</h2><div id="new"><div class="skel"></div></div></section>
+  <section class="block" hidden><h2>Featured adverts</h2><div id="feat"></div></section>
   <section class="block"><h2>Popular categories</h2>${catTiles()}</section>
-  <section class="block"><h2>Trending student businesses</h2><div id="biz"></div></section>
-  <section class="block"><h2>Recent opportunities</h2><div id="jobs"></div></section>
+  <section class="block" hidden><h2>Trending student businesses</h2><div id="biz"></div></section>
+  <section class="block" hidden><h2>Recent opportunities</h2><div id="jobs"></div></section>
   <section class="block"><h2>How UNI ADS works</h2><div class="grid steps">${[["Sign in","Continue with your Google account."],["Post","Add photos, a price and your contacts."],["Connect","Buyers reach you by WhatsApp, phone or email."]].map(([t, d]) => `<div class="glass box float"><h3>${t}</h3><p class="soft">${d}</p></div>`).join("")}</div></section>`);
   if (!DB) return;
   const [ads, feat] = await Promise.all([latest(), DB.list("featured", { limit: 8 })]);
   const featured = await byIds(feat.map(f => f.id));
   if (v !== view) return;
-  $("#feat").innerHTML = grid(featured, "No featured adverts yet.");
+  $("#feat").innerHTML = grid(featured, ""); $("#feat").parentElement.hidden = !featured.length;
   $("#new").innerHTML = grid(ads.slice(0, 8), "No adverts yet. Be the first to post.");
-  $("#jobs").innerHTML = grid(ads.filter(a => a.category === "Jobs & Opportunities").slice(0, 4), "No opportunities posted yet.");
+  const jobs = ads.filter(a => a.category === "Jobs & Opportunities").slice(0, 4); $("#jobs").innerHTML = grid(jobs, ""); $("#jobs").parentElement.hidden = !jobs.length;
   const sellers = {}; ads.forEach(a => (sellers[a.ownerId] = sellers[a.ownerId] || { id: a.ownerId, name: a.businessName, n: 0 }).n++);
   const top = Object.values(sellers).sort((a, b) => b.n - a.n).slice(0, 4);
   [["#feat", featured], ["#jobs", ads.filter(a => a.category === "Jobs & Opportunities")], ["#biz", top]].forEach(([id, l]) => $(id).closest("section").hidden = !l.length);
-  $("#biz").innerHTML = top.length ? `<div class="grid">${top.map(s => `<a class="glass box float tilt" href="#/business/${esc(s.id)}"><h3>${esc(s.name)}</h3><p class="soft">${s.n} recent advert${s.n > 1 ? "s" : ""}</p></a>`).join("")}</div>` : note("Active sellers will appear here.");
+  $("#biz").parentElement.hidden = !top.length; $("#biz").innerHTML = top.length ? `<div class="grid">${top.map(s => `<a class="glass box float tilt" href="#/business/${esc(s.id)}"><h3>${esc(s.name)}</h3><p class="soft">${s.n} recent advert${s.n > 1 ? "s" : ""}</p></a>`).join("")}</div>` : note("Active sellers will appear here.");
 }
 
 async function categories(v) { page(v, `<h2>Categories</h2>${catTiles()}`); }
@@ -516,7 +556,7 @@ async function postForm(v, id) {
 /* ---------- account ---------- */
 const avatar = u => web(u.photo) ? `<img class="avatar" src="${web(u.photo)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar">${esc(u.name?.[0] || "U")}</div>`;
 const mineAds = async () => (await DB.list("ads", { where: ["ownerId", user.uid] })).sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
-const savedAds = async () => { const s = await DB.list(`users/${user.uid}/saved`, { limit: 60 }); const all = await Promise.all(s.map(async x => ({ id: x.id, ad: await DB.get("ads/" + x.id) }))); return all; };
+const savedAds = async () => { const s = (await DB.list(`users/${user.uid}/saved`, { limit: 100 })).filter(x => !x.id.startsWith("chat_")); const all = await Promise.all(s.map(async x => ({ id: x.id, ad: await DB.get("ads/" + x.id) }))); return all; };
 const savedRows = list => list.map(({ id, ad }) => `<div class="item">${ad ? `<a href="#/ad/${esc(id)}">${esc(ad.title)}<div class="soft">${esc(ad.category)}</div></a>` : '<span class="soft">Advert no longer available</span>'}<button class="btn ghost sm" data-unsave="${esc(id)}">Remove</button></div>`).join("") || '<p class="soft">Nothing saved yet. Open an advert and tap Save.</p>';
 const bindUnsave = () => act("[data-unsave]", async d => { await DB.write([["del", `users/${user.uid}/saved/${d.unsave}`]]); render(); });
 
@@ -571,13 +611,21 @@ async function business(v, uid) {
 let stop = null;
 const lost = e => { console.error(e); toast("Could not load messages. Please reload."); };
 
+const ini = n => esc(String(n || "?").trim().charAt(0).toUpperCase());
+const clock = t => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+const day = t => { const d = new Date(t).toDateString(), n = new Date(); if (d === n.toDateString()) return "Today"; n.setDate(n.getDate() - 1); return d === n.toDateString() ? "Yesterday" : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+addEventListener("hashchange", () => document.body.classList.remove("inchat"));
+// "Delete chat" hides it for this user only; a newer message brings the chat back
+const hiddenAt = async id => (await DB.get(`users/${user.uid}/saved/chat_${id}`).catch(() => null))?.at?.toMillis() || 0;
 async function chats(v) {
   if (!guard(v)) return;
-  if (!page(v, `<h2>Messages</h2><div class="glass box" id="cl"><p class="soft">Loading…</p></div>`)) return;
-  stop = DB.watch("chats", list => {
+  if (!page(v, `<h2>Messages</h2><div class="glass convs" id="cl"><p class="soft">Loading…</p></div>`)) return;
+  stop = DB.watch("chats", async all => {
+    const cut = await Promise.all(all.map(c => hiddenAt(c.id)));
     if (v !== view) return;
+    const list = all.filter((c, i) => !cut[i] || (c.updatedAt?.toMillis() || Date.now()) > cut[i]);
     list.sort((a, b) => (b.updatedAt?.toMillis() || Date.now()) - (a.updatedAt?.toMillis() || Date.now()));
-    $("#cl").innerHTML = list.map(c => `<div class="item"><a href="#/chat/${esc(c.id)}"><b>${esc(c.members[0] === user.uid ? c.sellerName : c.buyerName)}</b> ${c.lastFrom !== user.uid ? '<span class="pill">Their reply</span>' : ""}<div class="soft">${esc(c.adTitle)}</div><div>${esc(c.last)}</div></a></div>`).join("") || '<p class="soft">No messages yet. Open an advert and tap Chat with seller.</p>';
+    $("#cl").innerHTML = list.map(c => { const n = c.members[0] === user.uid ? c.sellerName : c.buyerName, t = c.updatedAt?.toMillis() || Date.now(); return `<a class="conv" href="#/chat/${esc(c.id)}"><i class="av">${ini(n)}</i><span class="mid"><b>${esc(n)}</b><em>${esc(c.adTitle)}</em><span class="last">${c.lastFrom === user.uid ? "You: " : ""}${esc(c.last)}</span></span><time>${day(t) === "Today" ? clock(t) : day(t)}</time></a>`; }).join("") || '<p class="soft" style="padding:18px">No messages yet. Open an advert and tap Chat with seller.</p>';
   }, lost, { has: ["members", user.uid] });
 }
 
@@ -588,11 +636,25 @@ async function chat(v, id) {
   const ad = c ? null : await DB.get("ads/" + adId);
   if (!c && (!ad || buyer !== user.uid || ad.ownerId === user.uid)) return page(v, note("This chat is not available."));
   const other = c ? (c.members[0] === user.uid ? c.sellerName : c.buyerName) : ad.businessName;
-  if (!page(v, `<div style="max-width:640px;margin:auto"><p><a class="red" href="#/chats">← All messages</a></p><h2>${esc(other)}</h2><p class="soft"><a href="#/ad/${esc(adId)}">About: ${esc(c ? c.adTitle : ad.title)}</a></p><div class="glass box msgs" id="msgs"><p class="soft">Say hello. Never send money before you have seen the item.</p></div><form id="send" class="send"><input name="text" maxlength="1000" placeholder="Type a message" autocomplete="off" aria-label="Message" required><button class="btn">Send</button></form></div>`)) return;
+  if (!page(v, `<div class="chat"><header class="chead"><a class="back" href="#/chats" aria-label="All messages">←</a><i class="av">${ini(other)}</i><a class="who" href="#/ad/${esc(adId)}"><b>${esc(other)}</b><span>${esc(c ? c.adTitle : ad.title)}</span></a><button type="button" class="del" id="delchat" aria-label="Delete chat"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></header><div class="msgs" id="msgs"><p class="hint">Say hello. Never send money before you have seen the item.</p></div>${buyer === user.uid ? `<div class="quick" id="quick">${["Is this still available?", "What is your last price?", "Where can we meet?"].map(q => `<button type="button">${q}</button>`).join("")}</div>` : ""}<form id="send" class="send"><input name="text" maxlength="1000" placeholder="Type a message" autocomplete="off" aria-label="Message" required><button class="btn" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.500 3 10l11 2-11 2z"/></svg></button></form></div>`)) return;
+  document.body.classList.add("inchat");
+  $("#quick")?.addEventListener("click", e => { if (e.target.tagName === "BUTTON") { const f = $("#send"); f.text.value = e.target.textContent; f.requestSubmit(); } });
+  let since = c ? await hiddenAt(id) : 0;
+  if (v !== view) return;
+  act("#delchat", async () => {
+    if (!c) return go("#/chats");
+    if (!await ask("Delete this chat from your messages? The other person keeps their copy.", { ok: "Delete" })) return;
+    try {
+      await DB.write([["set", `users/${user.uid}/saved/chat_${id}`, { at: DB.ts() }]]);
+      toast("Chat deleted"); go("#/chats");
+    } catch (err) { console.error(err); toast("Could not delete. Please try again."); }
+  });
   const listen = () => {
     stop = DB.watch(`chats/${id}/messages`, list => {
       if (v !== view) return;
-      $("#msgs").innerHTML = list.reverse().map(m => `<div class="bub ${m.from === user.uid ? "mine" : ""}">${esc(m.text)}<small>${m.at ? new Date(m.at.toMillis()).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Sending…"}</small></div>`).join("");
+      let last = "";
+      $("#msgs").innerHTML = `<p class="hint">Never send money before you have seen the item.</p>` + list.reverse().filter(m => !m.at || m.at.toMillis() > since).map(m => { const t = m.at ? m.at.toMillis() : Date.now(), d = day(t), sep = d === last ? "" : `<div class="day">${d}</div>`; last = d; return `${sep}<div class="bub ${m.from === user.uid ? "mine" : ""}">${esc(m.text)}<small>${m.at ? clock(t) : "Sending…"}</small></div>`; }).join("");
+      const q = $("#quick"); if (q) q.hidden = list.some(m => !m.at || m.at.toMillis() > since);
       $("#msgs").scrollTop = $("#msgs").scrollHeight;
     }, lost, { order: "at", limit: 100 });
   };
@@ -672,6 +734,8 @@ $("#auth").onclick = () => user ? DB.signOut().then(() => toast("Signed out")) :
 $("#menu").onclick = () => $("#menu").setAttribute("aria-expanded", $("#links").classList.toggle("open"));
 $("#links").addEventListener("click", e => { if (e.target.closest("a")) $("#links").classList.remove("open"); });
 addEventListener("hashchange", render);
+const mark = () => document.querySelectorAll("#bar a").forEach(x => x.classList.toggle("on", x.getAttribute("href") === (location.hash || "#/")));
+addEventListener("hashchange", mark); mark();
 
 render(); boot();
 $("#loader").classList.add("done");
