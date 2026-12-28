@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UNI ADS | Your Campus. Your Marketplace.</title>
-<meta name="description" content="Student marketplace for adverts, services, opportunities and student businesses.">
+<meta name="description" content="UEW student marketplace for adverts, services, opportunities and student businesses.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -282,7 +282,7 @@ function demoData(onUser) {
 }
 
 
-const UNIS = ["University of Ghana","KNUST","University of Cape Coast","University of Education, Winneba","University for Development Studies","University of Mines and Technology","University of Health and Allied Sciences","University of Energy and Natural Resources","University of Professional Studies, Accra","AAMUSTED","GCTU","UniMAC","GIMPA","SDD UBIDS","CK Tedam UTAS","University of Environment and Sustainable Development","Ashesi University","Academic City University","Central University","Valley View University","Pentecost University","Accra Technical University","Kumasi Technical University","Takoradi Technical University","Cape Coast Technical University","Ho Technical University","Koforidua Technical University","Sunyani Technical University","Tamale Technical University","Bolgatanga Technical University","Dr. Hilla Limann Technical University","Other"];
+const UNIS = ["University of Education, Winneba (UEW)"];
 const REGIONS = ["Greater Accra","Ashanti","Central","Western","Western North","Eastern","Volta","Oti","Northern","Savannah","North East","Upper East","Upper West","Bono","Bono East","Ahafo"];
 const ICONS = {'Electronics':'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>','Fashion':'<path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>','Accommodation':'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>','Food':'<path d="M4 11h16a8 8 0 0 1-16 0zM8 3v4M12 3v4M16 3v4"/>','Student Services':'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2.8 2.8 0 0 1-4-4l9-9zM14 6l3-3"/>','Jobs & Opportunities':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>','Books & Learning':'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>','Events':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','Other':'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/>'};
 
@@ -408,7 +408,7 @@ async function removeAd(a, asAdmin) {
 
 async function home(v) {
   const hero = [["a1",icon("Electronics"),"Electronics","Sell your gadgets"],["a2",icon("Fashion"),"Fashion","Launch your drop"],["a3",icon("Events"),"Events","Fill the venue"]];
-  page(v, `<div class="hero"><div><h1>Your Campus.<em>Your Marketplace.</em></h1><p>Discover products, services, opportunities and student businesses. Publish your own advert for free.</p><div class="row"><a class="btn" href="#/explore">Explore Ads</a><a class="btn ghost" href="#/post">Post an Ad</a></div></div>
+  page(v, `<div class="hero"><div><h1>Your Campus.<em>Your Marketplace.</em></h1><p>The marketplace for UEW students. Discover products, services and student businesses, and post your advert for free.</p><div class="row"><a class="btn" href="#/explore">Explore Ads</a><a class="btn ghost" href="#/post">Post an Ad</a></div></div>
   </div>
   <section class="block"><h2>Latest adverts</h2><div id="new"><div class="skel"></div></div></section>
   <section class="block" hidden><h2>Featured adverts</h2><div id="feat"></div></section>
@@ -432,7 +432,7 @@ async function home(v) {
 async function categories(v) { page(v, `<h2>Categories</h2>${catTiles()}`); }
 
 async function explore(v, cat) {
-  page(v, `<h2>Explore Ads</h2><div class="filters"><input id="q" type="search" placeholder="Search adverts" aria-label="Search"><select id="c" aria-label="Category">${opts(cats, cat, "All categories")}</select><select id="u" aria-label="University">${opts(UNIS, "", "All universities")}</select><input id="min" type="number" min="0" placeholder="Min GH₵"><input id="max" type="number" min="0" placeholder="Max GH₵"><select id="s" aria-label="Sort"><option value="">Newest first</option><option value="low">Price: low</option><option value="high">Price: high</option><option value="feat">Featured only</option></select></div><div id="list"><div class="skel"></div></div><p style="text-align:center;margin-top:32px"><button class="btn ghost" id="more" hidden>Load more</button></p>`);
+  page(v, `<h2>Explore Ads</h2><div class="filters"><input id="q" type="search" placeholder="Search adverts" aria-label="Search"><select id="c" aria-label="Category">${opts(cats, cat, "All categories")}</select><select id="u" hidden aria-label="University">${opts(UNIS, "", "All universities")}</select><input id="min" type="number" min="0" placeholder="Min GH₵"><input id="max" type="number" min="0" placeholder="Max GH₵"><select id="s" aria-label="Sort"><option value="">Newest first</option><option value="low">Price: low</option><option value="high">Price: high</option><option value="feat">Featured only</option></select></div><div id="list"><div class="skel"></div></div><p style="text-align:center;margin-top:32px"><button class="btn ghost" id="more" hidden>Load more</button></p>`);
   let ads = await latest(48), more = ads.length === 48;
   const feat = new Set((await DB.list("featured", { limit: 50 })).map(f => f.id));
   if (v !== view) return;
@@ -503,8 +503,8 @@ async function postForm(v, id) {
   ${f("title","Title",'required minlength="4" maxlength="80"')}
   <label>Description<textarea name="description" rows="5" required minlength="10" maxlength="2000">${esc(a.description)}</textarea></label>
   <div class="two"><label>Category<select name="category" required>${opts(cats, a.category, "Choose")}</select></label>${f("price","Price in GH₵ (optional)",'type="number" min="0" max="10000000" step="0.01"')}</div>
-  <label>University<select name="university" required>${opts(UNIS, a.university, "Choose")}</select></label>
-  <div class="two"><label>Region<select name="region" required>${opts(REGIONS, a.region, "Choose")}</select></label>${f("town","Town or campus area",'required minlength="2" maxlength="60"')}</div>
+  <input type="hidden" name="university" value="${esc(UNIS[0])}">
+  <div class="two"><label>Region<select name="region" required>${opts(REGIONS, a.region || "Central", "Choose")}</select></label>${f("town","Campus or area (e.g. North, South, Central, Ajumako)",'required minlength="2" maxlength="60"')}</div>
   ${f("businessName","Business or seller name",'required minlength="2" maxlength="60"')}
   <div class="two">${f("phone","Phone",'type="tel" required placeholder="0241234567"')}${f("whatsapp","WhatsApp (optional)",'type="tel"')}</div>
   ${f("email","Contact email (optional)",'type="email" maxlength="100"')}
@@ -718,7 +718,7 @@ async function chat(v, id) {
 }
 
 /* ---------- information ---------- */
-async function about(v) { page(v, `<h2>About Us</h2><div class="glass box float"><p>UNI ADS is a student marketplace for Ghana. Students use it to find and publish adverts, products, services, opportunities and student businesses.</p><p class="soft pre">Posting and browsing are free. UNI ADS does not handle payments, so buyers and sellers deal with each other directly.</p></div><br><br><div class="glass box"><h3 class="f-name">${esc(site.name)}</h3><p class="soft"><span class="f-title">${esc(site.title)}</span>, UNI ADS</p></div>`); }
+async function about(v) { page(v, `<h2>About Us</h2><div class="glass box float"><p>UNI ADS is a marketplace for students of the University of Education, Winneba (UEW). Students use it to find and publish adverts, products, services, opportunities and student businesses.</p><p class="soft pre">Posting and browsing are free. UNI ADS does not handle payments, so buyers and sellers deal with each other directly.</p></div><br><br><div class="glass box"><h3 class="f-name">${esc(site.name)}</h3><p class="soft"><span class="f-title">${esc(site.title)}</span>, UNI ADS</p></div>`); }
 async function safety(v) { page(v, `<h2>Safety and rules</h2><div class="glass box"><p class="pre">• No scams, fake goods, drugs, weapons, adult content or exam malpractice.
 • Only advertise what you have the right to sell or promote.
 • Meet in a safe public place and inspect items before paying. Do not send money in advance to strangers.
